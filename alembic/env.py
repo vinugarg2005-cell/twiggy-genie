@@ -1,9 +1,9 @@
-from alembic import context
 from sqlalchemy import create_engine, pool
 
+import app.models  # noqa: F401 - register every mapped table
+from alembic import context
 from app.core.config import get_settings
 from app.db.base import Base
-import app.models  # noqa: F401 - register every mapped table
 
 
 def run_migrations():

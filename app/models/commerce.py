@@ -7,9 +7,9 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     ForeignKeyConstraint,
+    Index,
     UniqueConstraint,
     func,
-    Index,
     text,
 )
 from sqlalchemy.dialects.postgresql import JSONB
