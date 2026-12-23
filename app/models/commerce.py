@@ -24,11 +24,17 @@ class Cart(Identified, Timestamped, Base):
         UniqueConstraint("id", "restaurant_id"),
         UniqueConstraint("id", "user_id"),
         CheckConstraint("revision >= 0", name="revision"),
+        CheckConstraint(
+            "budget_approval IS NULL OR (budget_approval->>'revision')::int = revision",
+            name="approval_revision",
+        ),
     )
 
     user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id"), unique=True)
     restaurant_id: Mapped[str | None] = mapped_column(ForeignKey("restaurants.id"))
     revision: Mapped[int] = mapped_column(default=0)
+    constraints: Mapped[dict] = mapped_column(JSONB, server_default=text("'{}'::jsonb"))
+    budget_approval: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))
 
 
 class CartItem(Identified, Base):
@@ -62,6 +68,9 @@ class Order(Identified, Timestamped, Base):
     total: Mapped[Decimal] = mapped_column(money)
     currency: Mapped[str] = mapped_column(default="INR")
     delivery_address: Mapped[dict] = mapped_column(JSONB)
+    cancelled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    eta_minutes: Mapped[int | None]
+    simulation_seconds: Mapped[list[int] | None] = mapped_column(JSONB)
 
 
 class OrderItem(Identified, Base):
@@ -94,6 +103,12 @@ class OrderConfirmation(Identified, Base):
         ),
         CheckConstraint("cart_revision >= 0 AND expires_at > created_at", name="validity"),
         CheckConstraint(
+            "high_value_consented_at IS NULL OR (consented_at IS NOT NULL AND "
+            "high_value_consented_at >= consented_at AND consumed_at IS NOT NULL "
+            "AND high_value_consented_at <= consumed_at)",
+            name="high_value_consent",
+        ),
+        CheckConstraint(
             "consented_at IS NULL OR (consented_at >= created_at AND consented_at < expires_at)",
             name="consent_time",
         ),
@@ -112,5 +127,8 @@ class OrderConfirmation(Identified, Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     consented_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    high_value_consented_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    budget_approved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    invalidated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     consumed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     order_id: Mapped[UUID | None] = mapped_column(unique=True)

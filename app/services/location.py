@@ -15,6 +15,6 @@ def effective_coordinates(profile: Profile) -> tuple[float, float] | None:
     address = profile.address
     if address and address.lat is not None and address.lng is not None:
         return address.lat, address.lng
-    if profile.is_eval and profile.city:
+    if profile.city:
         return CITY_CENTERS[profile.city]
     return None
