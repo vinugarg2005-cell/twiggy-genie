@@ -1,4 +1,5 @@
 import secrets
+from contextlib import contextmanager
 from uuid import uuid4
 
 import pytest
@@ -20,8 +21,8 @@ class TestSettings(Settings):
     test_database_url: SecretStr
 
 
-@pytest.fixture(scope="session")
-def engine():
+@contextmanager
+def isolated_database():
     config = TestSettings()
     url = make_url(config.test_database_url.get_secret_value())
     if (
@@ -46,6 +47,19 @@ def engine():
         with admin.begin() as conn:
             conn.execute(DropSchema(schema, cascade=True))
         admin.dispose()
+
+
+@pytest.fixture(scope="session")
+def engine():
+    with isolated_database() as database:
+        yield database
+
+
+@pytest.fixture(scope="module")
+def race_engine():
+    # Committed setup and concurrent writes must never leak into the rollback-based tests.
+    with isolated_database() as database:
+        yield database
 
 
 @pytest.fixture
