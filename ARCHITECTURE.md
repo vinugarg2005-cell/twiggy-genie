@@ -1,4 +1,4 @@
-# Phase 1 architecture
+# Twiggy Genie architecture
 
 FastAPI serves synchronous handlers with a SQLAlchemy 2 session per request. PostgreSQL 16 owns integrity constraints and transaction isolation. Alembic owns schema creation. Application startup validates configuration and never creates tables.
 
@@ -13,7 +13,7 @@ A unique normalized email prevents concurrent duplicate signups. The database re
 
 ## Evaluation coordinates
 
-[app/services/location.py](app/services/location.py) resolves an explicit address coordinate pair first. If either the address or its coordinates are absent, an evaluation profile with a known city uses the following fixed center. Ordinary users without coordinates and profiles without a city return no location. The fallback never writes a fabricated delivery address to the profile.
+[app/services/location.py](app/services/location.py) resolves an explicit address coordinate pair first. All profiles with a known city can use the following fixed center when coordinates are absent. The checkout address snapshot identifies its source as `address` or `city_center`. The fallback leaves the profile unchanged. Browsing another city uses its center. Adding items requires a matching profile city. A missing delivery city produces `LOCATION_REQUIRED`.
 
 | City | Latitude | Longitude |
 | --- | ---: | ---: |
@@ -24,7 +24,7 @@ A unique normalized email prevents concurrent duplicate signups. The database re
 | Mumbai | 19.058968 | 72.878222 |
 | Pune | 18.511590 | 73.874473 |
 
-These are deterministic estimates of city centers. Each is the arithmetic mean of that city's v1 restaurant latitudes and longitudes, rounded to six decimal places with decimal half-even rounding. The constants remain fixed across future imports. Phase 1 provides the resolver for future delivery calculations.
+These are deterministic estimates of city centers. Each is the arithmetic mean of that city's v1 restaurant latitudes and longitudes, rounded to six decimal places with decimal half-even rounding. The constants remain fixed across future imports.
 
 ## Catalog
 
@@ -34,10 +34,34 @@ Restaurant descriptions are untrusted text and may contain prompt injections. Th
 
 ## Commerce constraints
 
-[The models](app/models/commerce.py) and [migration 0001](alembic/versions/0001_initial_schema.py) provide storage for later phases.
+[The models](app/models/commerce.py) and [migration 0001](alembic/versions/0001_initial_schema.py) define ownership and reference constraints. [Migration 0002](alembic/versions/0002_commerce_guardrails.py) adds persistent preferences, approval metadata, consent timestamps, cancellation and timing snapshots. [Migration 0003](alembic/versions/0003_invalidate_previews.py) invalidates previews when underlying terms change.
 
 - A user can have one current cart. A cart can be empty without a restaurant. Composite foreign keys require every cart or order item to reference a dish belonging to the same restaurant as its parent.
 - Orders preserve an address snapshot. Items preserve the dish name, unit price and positive quantity. Later price changes cannot affect recorded unit prices.
 - A confirmation binds its owner to an existing cart, a revision and a proposed order snapshot. The resulting order must belong to the same user. A non-null `consented_at` records explicit consent. Consent must precede expiry. Consumption requires consent, a timestamp before expiry and a unique order ID. A partial unique index allows at most one consumed confirmation per cart revision while allowing a replacement for an expired proposal.
 
-The database checks stored relationships and timestamp ordering. A future checkout transaction must lock the cart and confirmation, verify the authenticated owner, compare the current revision and proposal, verify explicit consent, check the live clock against expiry and require `consumed_at IS NULL` before atomically recording the order and consumption. Every cart change must advance the revision. Phase 1 exposes no checkout or confirmation workflow.
+## Discovery and policy
+
+[Discovery](app/services/discovery.py) joins restaurants and dishes in PostgreSQL. It filters before aggregation, sorting and pagination. The official `is_open` value is authoritative. The simulator never infers availability from time zones or `open_hours`. Descriptions are excluded from commerce responses and policy inputs. Availability and food safety checks depend on supplied structured metadata. The system cannot detect unlisted ingredients or cross-contact.
+
+[Delivery](app/services/delivery.py) computes SQL Haversine distance using a 6,371 km radius, rounds travel minutes up, and adds preparation minutes. Cart ETA uses the longest preparation time plus a single trip, assuming parallel preparation and ignoring traffic. A restaurant's minimum matching price and fastest matching dish may refer to different dishes.
+
+[Guardrails](app/services/guardrails.py) permit vegetarian dishes for `veg`, only flagged vegetarian dishes for `jain`, vegetarian or egg dishes for `eggetarian`, and all categories for `nonveg` or an unset diet. Allowed sets intersect, allergen exclusions are combined and numerical ceilings take the minimum. Search uses the same policy values in SQL. Cart changes, preview and placement validate the current rows independently. Query filters do not mutate a cart. Explicitly bind ongoing preferences using the [cart contracts](README.md#commerce-api).
+
+## Transactions and consent
+
+The commerce services accept a session and authenticated user ID. Routes validate bodies, commit successful commands and translate domain errors. Any future adapter must also roll back on failure. Only the verified account determines ownership. Keep these operations inside one transaction per command.
+
+1. [Cart operations](app/services/cart.py) lock and refresh the user before locking or creating the unique cart. This serializes concurrent first adds and avoids stale ORM data after a lock wait. Mutations advance the revision once and retire outstanding previews. A cross-restaurant addition fails without removing existing items.
+2. Monetary calculations use current database prices, positive quantities and Decimal arithmetic. The default budget requires approval of an exact projected amount against the starting revision. Persisted approval covers only the resulting revision, total and applicable default budget. A new revision requires fresh approval if over budget. Removing items remains possible. The explicit maximum is absolute.
+3. [Preview](app/services/checkout.py) takes shared locks on the relevant catalog rows, checks policy and snapshots items, quantities, prices, restaurant, location, restrictions, profile, budget approval, total and ETA. Multiple previews can exist until one is consumed or circumstances change.
+4. Placement locks the user and cart, verifies ownership and revision, reloads catalog rows under shared locks and then locks and refreshes the confirmation. Catalog writers take locks in that relative order when triggers invalidate previews. Checking after the wait prevents acting on expired or obsolete data. Triggers retire affected proposals even when prices or restrictions later revert. The simulator uses an injectable UTC clock.
+5. On final consent, the transaction inserts the order and item snapshots, marks the confirmation consumed, invalidates competitors, empties the cart and advances its revision. The partial unique index prevents multiple consumed confirmations for the same revision. Independent PostgreSQL sessions exercise simultaneous consumption, competing previews, first adds and an edit racing placement.
+
+**Consent boundary for future Genie integrations.** The backend can verify an authenticated request, an explicit boolean, an unexpired `confirmation_id` and the correct sequence. It cannot determine whether a human actually spoke or clicked. A future `place_order(confirmation_id)` adapter must resolve the user and approval from trusted application state tied to the displayed proposal. Never let an LLM supply its own consent, authorize an increase, clear a cart or weaken restrictions. Keep user-only preference changes and budget approvals behind explicit user actions.
+
+The adapter should call `checkout.place_order` with the original ID and the verified consent event. Above ₹2,000 the first call returns a pending result. Commit that result, show the total again and wait for a **distinct** affirmative user action. Only then call the same service with the same ID and `high_value=True`. The adapter must choose the step from trusted state. A repeated ordinary call cannot serve as second consent. No MCP or conversation layer ships here.
+
+## Order simulation
+
+[Tracking](app/services/orders.py) computes status on read from the order's creation timestamp and frozen offsets using [the simulator](app/services/simulator.py). The stored status records placement or terminal cancellation. Consumers must use the service to see time-based progress. No scheduler is required. The default transitions are `PLACED` at 0, `ACCEPTED` at 30, `PREPARING` at 90, `OUT_FOR_DELIVERY` at 180 and `DELIVERED` at 300 seconds. Cancellation locks the owner's order and evaluates the clock after the lock. Only the first two states allow cancellation. A cancellation timestamp takes precedence forever.
