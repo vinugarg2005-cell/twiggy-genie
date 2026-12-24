@@ -12,17 +12,30 @@ def view_cart(ctx: CommerceContext, args: Input) -> CartView:
 
 def add_to_cart(ctx: CommerceContext, args: AddItem) -> CartView:
     """Add a dish or increment its quantity. Carry request restrictions in constraints. Only retry with budget_approval after the user approves the exact total."""
-    return cart.edit(ctx.db, ctx.user.id, ctx.speed, args)
+    return cart.edit(ctx.db, ctx.user.id, ctx.speed, args, expected_revision=args.expected_revision)
 
 
 def update_cart_item(ctx: CommerceContext, args: UpdateItem) -> CartView:
     """Set an existing line's absolute quantity (1–999). Obtain approval before supplying budget_approval."""
-    return cart.edit(ctx.db, ctx.user.id, ctx.speed, args, dish_id=args.dish_id)
+    return cart.edit(
+        ctx.db,
+        ctx.user.id,
+        ctx.speed,
+        args,
+        dish_id=args.dish_id,
+        expected_revision=args.expected_revision,
+    )
 
 
 def remove_from_cart(ctx: CommerceContext, args: RemoveItem) -> CartView:
     """Remove a requested dish from the cart without relaxing its constraints."""
-    return cart.edit(ctx.db, ctx.user.id, ctx.speed, dish_id=args.dish_id)
+    return cart.edit(
+        ctx.db,
+        ctx.user.id,
+        ctx.speed,
+        dish_id=args.dish_id,
+        expected_revision=args.expected_revision,
+    )
 
 
 def replace_cart_item(ctx: CommerceContext, args: ReplaceItem) -> CartView:
@@ -33,10 +46,19 @@ def replace_cart_item(ctx: CommerceContext, args: ReplaceItem) -> CartView:
         constraints=args.constraints,
         budget_approval=args.budget_approval,
     )
-    return cart.edit(ctx.db, ctx.user.id, ctx.speed, change, dish_id=args.dish_id)
+    return cart.edit(
+        ctx.db,
+        ctx.user.id,
+        ctx.speed,
+        change,
+        dish_id=args.dish_id,
+        expected_revision=args.expected_revision,
+    )
 
 
 def approve_budget(ctx: CommerceContext, args: ApproveBudget) -> CartView:
     """Sensitive. Only after explicit user approval, approve an existing cart's exact current total and revision. Cannot override a hard maximum."""
-    approval = Approval(**args.model_dump(), approved=True)
-    return cart.edit(ctx.db, ctx.user.id, ctx.speed, approval)
+    approval = Approval(**args.model_dump(exclude={"expected_revision"}), approved=True)
+    return cart.edit(
+        ctx.db, ctx.user.id, ctx.speed, approval, expected_revision=args.expected_revision
+    )

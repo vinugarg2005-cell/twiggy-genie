@@ -16,24 +16,29 @@ class Menu(Search):
 
 
 class AddItem(Add):
+    expected_revision: Revision | None = None
     dish_id: DishID
 
 
 class UpdateItem(SetQuantity):
+    expected_revision: Revision | None = None
     dish_id: DishID
 
 
 class RemoveItem(Input):
+    expected_revision: Revision | None = None
     dish_id: DishID
 
 
 class ReplaceItem(Change):
+    expected_revision: Revision | None = None
     dish_id: DishID
     replacement_dish_id: DishID
     quantity: Quantity | None = None
 
 
 class ApproveBudget(Input):
+    expected_revision: Revision | None = None
     cart_revision: Revision
     approved_amount: Budget
 

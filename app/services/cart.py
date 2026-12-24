@@ -214,8 +214,10 @@ def reset(db, cart):
     db.flush()
 
 
-def edit(db, user_id, speed, change=None, *, dish_id=None, clear=False):
+def edit(db, user_id, speed, change=None, *, dish_id=None, clear=False, expected_revision=None):
     user, cart = lock_cart(db, user_id)
+    if expected_revision is not None and cart.revision != expected_revision:
+        raise CommerceError("STALE_CART", "The cart changed. Please review it again.")
     if clear:
         reset(db, cart)
         return current(db, user, cart, speed)

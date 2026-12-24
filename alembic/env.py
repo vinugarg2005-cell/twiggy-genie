@@ -6,6 +6,16 @@ from app.core.config import get_settings
 from app.db.base import Base
 
 
+def managed(name, kind, parents):
+    # These four tables have their own versioned migrations in LangGraph.
+    return kind != "table" or name not in {
+        "checkpoint_migrations",
+        "checkpoints",
+        "checkpoint_blobs",
+        "checkpoint_writes",
+    }
+
+
 def run_migrations():
     url = (
         context.config.attributes.get("database_url")
@@ -19,7 +29,9 @@ def run_migrations():
 
     engine = create_engine(url, poolclass=pool.NullPool, hide_parameters=True)
     with engine.connect() as connection:
-        context.configure(connection=connection, target_metadata=Base.metadata)
+        context.configure(
+            connection=connection, target_metadata=Base.metadata, include_name=managed
+        )
         with context.begin_transaction():
             context.run_migrations()
 
