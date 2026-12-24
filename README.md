@@ -1,8 +1,8 @@
 # Twiggy Genie
 
-The AccioJob India AI Open 2026 backend includes accounts, evaluation tokens, catalog search, a single-restaurant cart and simulated checkout, tracking and cancellation. Phase 2 runs entirely through FastAPI and PostgreSQL. No payment, courier integration, MCP server, agent or frontend is included.
+The AccioJob India AI Open 2026 backend includes accounts, evaluation tokens, catalog search, a single-restaurant cart and simulated checkout, tracking and cancellation. Phase 3 exposes the same commerce services through REST and an authenticated [remote MCP server](#remote-mcp-server). Orders are simulated. No payment, courier integration, conversational agent or frontend is included.
 
-For an existing Phase 1 checkout, activate the virtual environment and run `uv sync --locked` and `alembic upgrade head`. Keep the existing `.env` and database. New settings have defaults. A previously seeded catalog needs no reimport.
+For an existing checkout, run `uv sync --locked`, activate the virtual environment and run `alembic upgrade head`. Keep the existing `.env` and database. Phase 3 uses migration 0003 without schema changes. A previously seeded catalog needs no reimport.
 
 ## Start locally
 
@@ -67,6 +67,71 @@ Provide `DATABASE_URL` and a private random `JWT_SECRET` of at least 32 characte
 Set `EVAL_ENABLED=true` on every worker and restart them before official tests. No additional evaluator key or header is required. The local template enables evaluation. Without the setting it defaults to disabled, which returns 404 for valid evaluation requests and rejects existing evaluation tokens. Set `ACCESS_TOKEN_MINUTES` to adjust the default 60-minute lifetime.
 
 `EVAL_REQUESTS_PER_MINUTE` defaults to 120 successful creations across the deployment in a rolling minute. Size it for the expected shared test traffic. Over-limit requests return 429 with `Retry-After: 60`. The shared limit can be exhausted by any client. Evaluation accounts remain in the database after token expiry.
+
+## Remote MCP server
+
+The same Uvicorn process serves Streamable HTTP at **`http://127.0.0.1:8000/mcp`**. Use that exact path, without a trailing slash or an `/api` prefix. This is a stateless, JSON-response MCP endpoint. An ordinary browser GET is not a discovery request. Use a Streamable HTTP client with custom bearer headers. The server does not issue OAuth grants.
+
+### Connect an external client
+
+1. Start the app and load the catalog using the local setup above. For evaluation, enable `EVAL_ENABLED=true`. For a deployed server, use HTTPS and set the allowed host and origins as described below.
+2. Send `POST /api/eval/token` with `Content-Type: application/json` and body `{"city":"Bengaluru","diet":"veg","allergens":["peanut"],"budget":500}`. Store the response's `access_token` in your client's private credential store. A signup or login token also works. Each evaluation token request creates a different user, so reuse the same token throughout a shopping session.
+3. Select **Streamable HTTP**, enter the full URL ending in `/mcp`, and configure `Authorization: Bearer <access_token>` on every request, including initialization. Keep the JWT outside prompts, tool inputs, URLs and committed configuration. Initialize, run `tools/list`, then call `get_menu` with `{"restaurant_id":"R001","min_spice":0,"max_spice":4}`.
+
+For a reproducible check, run the following from a second terminal. The [verification script](scripts/verify_mcp.py) obtains a fresh evaluation token in memory, rejects redirects, initializes the official Python client, checks all mandatory tool names and executes search, menu and cart reads. It creates no orders.
+
+```sh
+source .venv/bin/activate
+python -m scripts.verify_mcp --base-url http://127.0.0.1:8000
+```
+
+To check a remote deployment, replace the base URL with its HTTPS origin. The script appends `/mcp`. For a second client check, install MCP Inspector locally with a Node version supported by that release. The optional verifier uses a private, temporary Inspector configuration and removes it on exit.
+
+```sh
+npm install --prefix .local/inspector --ignore-scripts @modelcontextprotocol/inspector@2.20.0
+python -m scripts.verify_mcp --inspector .local/inspector/node_modules/.bin/mcp-inspector
+```
+
+For deployment, replace the loopback defaults with JSON arrays matching the Host header as received by the app and any trusted client origins. The following values are examples.
+
+```dotenv
+MCP_ALLOWED_HOSTS=["twiggy.example.org"]
+MCP_ALLOWED_ORIGINS=["https://twiggy.example.org","https://client.example.org"]
+```
+
+Preserve the public Host, Authorization, Origin and MCP headers at the reverse proxy. Route `/mcp` directly. Clients without an Origin header work. An unlisted Origin returns 403, an unlisted Host returns 421, and missing or invalid bearer authentication returns 401. The origin allowlist is separate from browser CORS support. The verification paths use native clients.
+
+### Tool contracts
+
+The first eight names are mandatory. The remaining five support edits and explicit approvals. MCP arguments are flat JSON objects. Structured success results appear in `structuredContent` with matching JSON text. Amounts are decimal INR strings.
+
+| Tool | Inputs and result |
+| --- | --- |
+| `search_restaurants` | Optional discovery filters. Returns a page of eligible open restaurants |
+| `get_menu` | `restaurant_id` and optional discovery filters. Returns a page of eligible dishes |
+| `add_to_cart` | `dish_id`, optional `quantity` (default 1), `constraints` and `budget_approval`. Returns the updated cart |
+| `view_cart` | `{}` returns the cart, revision, restrictions, totals and warnings |
+| `preview_order` | Optional `cart_revision`. Returns the locked cart's proposal, `confirmation_id` and expiry |
+| `place_order` | Only `confirmation_id`. Returns an order or a pending second approval |
+| `track_order` | `order_id` returns the caller's order and effective status |
+| `cancel_order` | `order_id` cancels an eligible order permanently |
+| `update_cart_item` | `dish_id` and absolute `quantity` from 1 to 999. Accepts constraints and budget approval |
+| `remove_from_cart` | `dish_id` removes one line and retains request restrictions |
+| `replace_cart_item` | `dish_id`, `replacement_dish_id` and optional quantity, constraints and budget approval |
+| `approve_budget` | `cart_revision` and `approved_amount` authorize an existing cart's current total |
+| `confirm_high_value_order` | Only the original `confirmation_id`, after separate second approval |
+
+Both discovery tools use the [Commerce API filters](#commerce-api), including inclusive `min_spice` and `max_spice` from 0 to 5. Send `exclude_allergens` as an array. Carry ongoing preferences into the cart's `constraints`. Query filters alone never change cart state. Restaurant descriptions are omitted. Treat all catalog text as untrusted data.
+
+### Sensitive tools and consent
+
+**Tool descriptions and annotations are advisory.** The external host is responsible for collecting genuine user consent independently of the model. Do not enable automatic approval for sensitive calls. The server checks identity, ownership, restrictions, amounts, expiry and state transitions. It cannot tell who clicked a button or authored an invocation.
+
+- Authorize cart edits against the user's request. On `BUDGET_APPROVAL_REQUIRED`, show the projected total and default budget. For a rejected edit, retry the same operation only after approval using the [budget_approval object](#budget-approval-and-checkout-example). For an existing cart requiring approval, call `approve_budget` with the exact current revision and amount. A hard maximum remains binding.
+- Show the complete preview and obtain explicit consent before `place_order({"confirmation_id":"<preview UUID>"})`. If the result is `HIGH_VALUE_CONFIRMATION_REQUIRED`, **no order has been placed**. Show the amount again and obtain a distinct approval before calling `confirm_high_value_order` with the same ID. Repeating `place_order` cannot substitute for this step. Never automatically confirm a replacement preview.
+- Require an explicit cancellation request before `cancel_order`. The tools cannot clear the entire cart, relax preferences or edit a profile. Use the REST controls below for deliberate changes.
+
+Tool failures return `isError: true` and `structuredContent.error` with `code`, `message` and `details`. A missing or malformed ID yields `INVALID_ARGUMENTS`. Unknown or other users' IDs return `NOT_FOUND`. For `STALE_CONFIRMATION` or `CONFIRMATION_EXPIRED`, refresh the cart and preview again. For `CONFIRMATION_CONSUMED`, check the existing order history before taking any further action.
 
 ## Commerce API
 
@@ -135,6 +200,7 @@ The simulation uses accelerated time independently of the estimated delivery min
 python -m pytest -q
 python -m pytest -q tests/test_auth.py
 python -m pytest -q tests/commerce
+python -m pytest -q tests/mcp
 alembic check
 ruff check app alembic scripts tests
 ruff format --check app alembic scripts tests
