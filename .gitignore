@@ -17,3 +17,7 @@ dist/
 .vscode/
 *.key
 *.pem
+node_modules/
+playwright-report/
+test-results/
+*.tsbuildinfo
