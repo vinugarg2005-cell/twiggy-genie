@@ -47,6 +47,7 @@ def live(race_engine):
 
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
+        config.mcp_server_url = f"http://127.0.0.1:{sock.getsockname()[1]}/mcp"
         server = uvicorn.Server(uvicorn.Config(app, log_level="error", access_log=False, ws="none"))
         thread = threading.Thread(target=server.run, kwargs={"sockets": [sock]}, daemon=True)
         thread.start()
@@ -56,7 +57,10 @@ def live(race_engine):
                 time.sleep(0.01)
             assert server.started
             yield SimpleNamespace(
-                url=f"http://127.0.0.1:{sock.getsockname()[1]}", engine=race_engine, config=config
+                url=f"http://127.0.0.1:{sock.getsockname()[1]}",
+                engine=race_engine,
+                config=config,
+                app=app,
             )
         finally:
             server.should_exit = True
