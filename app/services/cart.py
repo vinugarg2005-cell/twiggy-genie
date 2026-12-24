@@ -131,13 +131,16 @@ def quote(db, user, cart, items, preferences, speed, *, allow_invalid=False):
     )
 
 
-def current(db, user, cart, speed, *, allow_invalid=False):
+def current(db, user, cart, speed, *, allow_invalid=False, constraints=None):
+    rules = Constraints.model_validate(cart.constraints)
+    if constraints is not None:
+        rules = merge(rules, constraints)
     return quote(
         db,
         user,
         cart,
         quantities(db, cart),
-        Constraints.model_validate(cart.constraints),
+        rules,
         speed,
         allow_invalid=allow_invalid,
     )

@@ -7,6 +7,7 @@ from app.schemas.accounts import Budget, Input
 from app.schemas.cart import Add, Change, Quantity, Revision, SetQuantity
 from app.schemas.catalog import RestaurantID
 from app.schemas.discovery import Search
+from app.schemas.guardrails import Constraints
 
 DishID = Annotated[str, Field(pattern=r"^D[0-9]{4}$")]
 
@@ -44,6 +45,7 @@ class ApproveBudget(Input):
 
 
 class PreviewOrder(Input):
+    constraints: Constraints | None = None
     cart_revision: Revision | None = Field(
         default=None, description="Expected cart revision. Omit to preview the current locked cart."
     )

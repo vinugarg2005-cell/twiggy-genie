@@ -6,6 +6,7 @@ from sqlalchemy import select
 
 from app.core.exceptions import CommerceError, missing
 from app.models import Order, OrderConfirmation, OrderItem
+from app.schemas.guardrails import Constraints
 from app.schemas.orders import Pending, Preview
 from app.services import cart, orders
 from app.services.delivery import destination
@@ -33,11 +34,11 @@ def snapshot(user, basket, view):
     }
 
 
-def preview(db, user_id, cart_revision, config, clock=utcnow):
+def preview(db, user_id, cart_revision, config, clock=utcnow, *, constraints=None):
     user, basket = cart.lock_cart(db, user_id)
     if cart_revision is not None and cart_revision != basket.revision:
         raise CommerceError("STALE_CART", "Refresh the cart")
-    view = cart.current(db, user, basket, config.delivery_speed_kmph)
+    view = cart.current(db, user, basket, config.delivery_speed_kmph, constraints=constraints)
     if not view.items:
         raise CommerceError("EMPTY_CART", "Add an item before preview")
     if view.requires_budget_approval:
@@ -89,7 +90,9 @@ def place_order(
         raise CommerceError("CONFIRMATION_CONSUMED", "Order already placed")
     if token.invalidated_at or token.cart_revision != basket.revision:
         raise CommerceError("STALE_CONFIRMATION", "Order details changed. Preview again")
-    view = cart.current(db, user, basket, config.delivery_speed_kmph)
+    # Reapply any extra preview restrictions to the live cart under the same locks.
+    approved_rules = Constraints.model_validate(token.proposed_order["cart"]["constraints"])
+    view = cart.current(db, user, basket, config.delivery_speed_kmph, constraints=approved_rules)
     # Catalog writers invalidate previews in a trigger. Acquire their row locks first
     # to avoid lock inversion, then refresh the confirmation after any wait.
     token = db.scalar(query.with_for_update().execution_options(populate_existing=True))

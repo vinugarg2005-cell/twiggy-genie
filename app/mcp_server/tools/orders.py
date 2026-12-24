@@ -6,7 +6,9 @@ from app.services import checkout, orders
 
 def preview_order(ctx: CommerceContext, args: PreviewOrder) -> Preview:
     """Create an expiring proposal. Show the full preview to the user and request approval. This does not place the order."""
-    return checkout.preview(ctx.db, ctx.user.id, args.cart_revision, ctx.config)
+    return checkout.preview(
+        ctx.db, ctx.user.id, args.cart_revision, ctx.config, constraints=args.constraints
+    )
 
 
 def place_order(ctx: CommerceContext, args: Confirmation) -> OrderView | Pending:
