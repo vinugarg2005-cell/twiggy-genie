@@ -3,7 +3,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.routing import Route
 
-from app.api import cart, discovery, orders
+from app.api import cart, chat, discovery, orders
 from app.api.routes import router
 from app.core.config import get_settings
 from app.core.exceptions import CommerceError
@@ -12,11 +12,11 @@ from app.mcp_server.server import CommerceMCP
 
 def create_app(*, mcp_engine=None, settings=None) -> FastAPI:
     mcp = CommerceMCP(settings or get_settings(), mcp_engine)
-    app = FastAPI(title="Twiggy Genie", version="0.3.0", lifespan=mcp.lifespan)
+    app = FastAPI(title="Twiggy Genie", version="0.4.0", lifespan=mcp.lifespan)
     # A plain ASGI route preserves /mcp exactly without a mount's slash redirect.
     app.router.routes.append(Route("/mcp", endpoint=mcp.endpoint, name="mcp"))
     app.include_router(router)
-    for commerce_router in (cart.router, discovery.router, orders.router):
+    for commerce_router in (cart.router, discovery.router, orders.router, chat.router):
         app.include_router(commerce_router)
 
     @app.exception_handler(CommerceError)
