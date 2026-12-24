@@ -1,8 +1,8 @@
 # Twiggy Genie
 
-The AccioJob India AI Open 2026 backend includes accounts, evaluation tokens, catalog search, a single-restaurant cart and simulated checkout, tracking and cancellation. Phase 3 exposes the same commerce services through REST and an authenticated [remote MCP server](#remote-mcp-server). Orders are simulated. No payment, courier integration, conversational agent or frontend is included.
+The AccioJob India AI Open 2026 backend includes accounts, evaluation tokens, catalog search, a single-restaurant cart and simulated checkout, tracking and cancellation. The [Phase 4 chat API](#conversational-agent) uses LangGraph, OpenAI and the authenticated [remote MCP server](#remote-mcp-server). Orders are simulated. Payments, couriers and the frontend are outside this phase.
 
-For an existing checkout, run `uv sync --locked`, activate the virtual environment and run `alembic upgrade head`. Keep the existing `.env` and database. Phase 3 uses migration 0003 without schema changes. A previously seeded catalog needs no reimport.
+For an existing checkout, run `uv sync --locked`, activate the virtual environment and run `alembic upgrade head`. Keep the existing `.env` and database. Phase 4 adds migration 0004. Run `python -m scripts.setup_checkpoints` after Alembic, then set `OPENAI_API_KEY` in the ignored local environment. A previously seeded catalog needs no reimport.
 
 ## Start locally
 
@@ -14,6 +14,7 @@ source .venv/bin/activate
 python -m scripts.init_env
 docker compose up -d --wait db
 alembic upgrade head
+python -m scripts.setup_checkpoints
 python -m scripts.ingest_dataset
 python -m pytest -q
 uvicorn app.main:app --reload
@@ -111,7 +112,7 @@ The first eight names are mandatory. The remaining five support edits and explic
 | `get_menu` | `restaurant_id` and optional discovery filters. Returns a page of eligible dishes |
 | `add_to_cart` | `dish_id`, optional `quantity` (default 1), `constraints` and `budget_approval`. Returns the updated cart |
 | `view_cart` | `{}` returns the cart, revision, restrictions, totals and warnings |
-| `preview_order` | Optional `cart_revision`. Returns the locked cart's proposal, `confirmation_id` and expiry |
+| `preview_order` | Optional `cart_revision` and additional `constraints`. Returns the locked cart's proposal, `confirmation_id` and expiry |
 | `place_order` | Only `confirmation_id`. Returns an order or a pending second approval |
 | `track_order` | `order_id` returns the caller's order and effective status |
 | `cancel_order` | `order_id` cancels an eligible order permanently |
@@ -121,7 +122,7 @@ The first eight names are mandatory. The remaining five support edits and explic
 | `approve_budget` | `cart_revision` and `approved_amount` authorize an existing cart's current total |
 | `confirm_high_value_order` | Only the original `confirmation_id`, after separate second approval |
 
-Both discovery tools use the [Commerce API filters](#commerce-api), including inclusive `min_spice` and `max_spice` from 0 to 5. Send `exclude_allergens` as an array. Carry ongoing preferences into the cart's `constraints`. Query filters alone never change cart state. Restaurant descriptions are omitted. Treat all catalog text as untrusted data.
+Cart mutations accept optional `expected_revision` to reject an intervening change under the cart lock. Both discovery tools use the [Commerce API filters](#commerce-api), including inclusive `min_spice` and `max_spice` from 0 to 5. Send `exclude_allergens` as an array. Carry ongoing preferences into the cart's `constraints`. Query filters alone never change cart state. Restaurant descriptions are omitted. Treat all catalog text as untrusted data.
 
 ### Sensitive tools and consent
 
@@ -206,8 +207,77 @@ ruff check app alembic scripts tests
 ruff format --check app alembic scripts tests
 ```
 
-Tests migrate isolated schemas in a separate database whose name must end in `_test`. Most tests roll back their writes. Concurrency tests use separate, committed transactions in a dedicated temporary schema. The suite checks authentication, catalog ingestion, guardrails, checkout, isolation and simulated time. It uses the profiles in `intents.json` without evaluating agent behavior.
+Tests migrate isolated schemas in a separate database whose name must end in `_test`. Most tests roll back their writes. Concurrency tests use separate, committed transactions in a dedicated temporary schema. The suite checks authentication, catalog ingestion, guardrails, checkout, isolation and simulated time. The agent regression tests exercise all 40 entries in `intents.json` using scripted intent extraction, live MCP and PostgreSQL. The separate OpenAI smoke tests require explicit opt-in.
 
 The first import into an empty database should write 120 restaurants and 3,000 dishes. Repeat `python -m scripts.ingest_dataset` to verify that an unchanged catalog reports zero writes.
 
 See [Architecture](ARCHITECTURE.md) for transaction boundaries and [AI usage](AI_USAGE.md) for development provenance.
+
+## Conversational agent
+
+For a new installation follow [Start locally](#start-locally). Set `OPENAI_API_KEY` privately in the project’s ignored `.env` or deployment secret store. Never pass it in chat messages or commit it. The default planner uses `LLM_PROVIDER=openai` and `LLM_MODEL=gpt-5.4-mini`. Without a key, commerce and scripted tests still work. A live planning request reports `PROVIDER_UNAVAILABLE`. Set `AGENT_ENABLED=false` to disable message and decision execution.
+
+`MCP_SERVER_URL` defaults to `http://127.0.0.1:8000/mcp`. If you change the server port, update this URL too. For remote deployments, configure a trusted HTTPS endpoint ending in exactly `/mcp` and allow its host on the MCP server. Each turn initializes the official MCP client and discovers tools over HTTP. The service forwards the signed-in user's bearer in the Authorization header. Keep access logging of headers and request bodies disabled. Apply deployment rate limits to chat and evaluation access to control provider spend.
+
+### Chat contract
+
+Use the login, signup or evaluation token from [Try the API](#try-the-api) on every request. All paths below are relative to `/api/chat/conversations`. The JSON response models are in [chat schemas](app/schemas/chat.py) and Swagger UI.
+
+| Method | Suffix | Behavior |
+| --- | --- | --- |
+| POST | empty | Create a conversation with no request body, returning 201 and a `conversation_id` |
+| GET | empty | List owned conversations, newest first |
+| GET | `/{id}` | Read details and current pending approval |
+| GET | `/{id}/messages` | Read messages and cards, oldest first |
+| POST | `/{id}/messages` | Send `{"message":"make it two","client_message_id":"<new UUID>"}` |
+| POST | `/{id}/approvals/{approval_id}/resume` | Send `{"decision":"approve","client_request_id":"<new UUID>"}` or choose `reject` |
+
+List endpoints support `limit` and `offset`. Reuse a request UUID only to retrieve the result of the exact same submission. Concurrent submissions or conflicting replays may return 409. Other users' resources return 404. Refresh conversation details after reconnecting, since a saved response describes the state at the time of its original request.
+
+A completed HTTP turn returns `status`, `assistant_message`, `cart`, `pending_approval`, `tools`, `metrics` and an optional `error`. Inspect `status` even on HTTP 200. Values are `COMPLETED`, `AWAITING_APPROVAL`, `FAILED` or `UNCERTAIN`. For uncertain writes check the current cart and order history before any further action. Never resubmit a purchase automatically.
+
+The following local example keeps the evaluation token in process memory and rejects the order preview.
+
+```sh
+python - <<'PY'
+from uuid import uuid4
+import httpx2
+
+with httpx2.Client(base_url="http://127.0.0.1:8000/api/", timeout=100) as client:
+    token = client.post("eval/token", json={
+        "city": "Bengaluru", "diet": "veg", "allergens": ["peanut"]
+    }).raise_for_status().json()["access_token"]
+    client.headers["Authorization"] = "Bearer " + token
+    cid = client.post("chat/conversations").raise_for_status().json()["conversation_id"]
+    path = f"chat/conversations/{cid}"
+    reply = client.post(path + "/messages", json={
+        "message": "Order one Mysore Masala Dosa from Chaat Hub 1. Show the checkout preview.",
+        "client_message_id": str(uuid4())
+    }).raise_for_status().json()
+    print(reply["assistant_message"]["content"], reply["metrics"])
+    if pending := reply["pending_approval"]:
+        decision = client.post(f"{path}/approvals/{pending['approval_id']}/resume",
+            json={"decision": "reject", "client_request_id": str(uuid4())})
+        print(decision.raise_for_status().json()["status"])
+PY
+```
+
+Display the complete pending summary to the customer. A button must submit its exact approval ID. An authenticated standalone “yes” or “no” also works for the current pending action. A different message retires the previous request. A budget override approves only the stated amount and revision. Placement, a second confirmation above ₹2,000 and permanent cancellation each need their own decision. A rejected preview leaves the cart available for edits. New conversations share the user's active cart. To intentionally change restrictions, use the authenticated cart preference API and start a fresh conversation. Chat only tightens constraints.
+
+### Streaming
+
+Set `Accept: text/event-stream` on either POST that executes a turn. Use authenticated fetch streaming with a JSON request body. Each event has an incrementing SSE `id`, a named `event` and JSON `data`. Process `run.started`, `tool.started`, `tool.completed`, `cart.updated`, `assistant.delta`, `assistant.message`, `approval.required`, `order.updated`, `run.error` and `run.completed`. Trace events are live. Text deltas are validated lines emitted after the facts are known. The final event carries the complete reply. A transport or request conflict may end with only an error. Render all names and messages as plain text. Streaming does not support replay by Last-Event-ID.
+
+### Agent verification
+
+```sh
+python -m pytest -q tests/mcp/agent
+python -m pytest -q tests/mcp/agent/test_official.py
+RUN_OPENAI_SMOKE=1 python -m pytest -q -s tests/mcp/agent/test_real_provider.py
+```
+
+The last command checks account access to the configured model before making billable requests. It uses synthetic customers and the official catalog in an isolated PostgreSQL schema. It tests discovery, selection, a quantity change and preview rejection without placing an order. The two real-provider checks are skipped by default.
+
+The official Pune example requests a Paneer Biryani absent from that city's menu. The Bengaluru example names Spice House 7, absent from the catalog. Genie reports no eligible match. Separate controlled tests exercise high-value approval and injected descriptions. The scripted cases check orchestration and policy behavior and do not measure live model accuracy.
+
+Search considers up to three matching restaurants and displays up to five dishes. Tracking uses the last verified order in this conversation or an explicit order UUID. English action phrases and clear quantities work best. Ambiguous instructions can require another turn.
