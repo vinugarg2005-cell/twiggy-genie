@@ -9,8 +9,7 @@ router = APIRouter(prefix="/api/cart", tags=["Cart"])
 
 @router.get("")
 def get_cart(db: Database, user: CurrentUser, config: Config) -> CartView:
-    owner, basket = cart.lock_cart(db, user.id)
-    result = cart.current(db, owner, basket, config.delivery_speed_kmph, allow_invalid=True)
+    result = cart.view_cart(db, user.id, config.delivery_speed_kmph)
     db.commit()
     return result
 

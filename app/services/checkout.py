@@ -35,7 +35,7 @@ def snapshot(user, basket, view):
 
 def preview(db, user_id, cart_revision, config, clock=utcnow):
     user, basket = cart.lock_cart(db, user_id)
-    if cart_revision != basket.revision:
+    if cart_revision is not None and cart_revision != basket.revision:
         raise CommerceError("STALE_CART", "Refresh the cart")
     view = cart.current(db, user, basket, config.delivery_speed_kmph)
     if not view.items:

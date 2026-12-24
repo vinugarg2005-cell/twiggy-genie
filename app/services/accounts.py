@@ -1,10 +1,12 @@
 from datetime import timedelta
 
+import jwt
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.core.security import password_hasher, verify_password
+from app.core.config import Settings
+from app.core.security import password_hasher, read_subject, verify_password
 from app.models import User
 from app.schemas.accounts import Credentials, EvalRequest, ProfileFields, Signup
 
@@ -15,6 +17,17 @@ class EmailTaken(Exception):
 
 class EvalLimitReached(Exception):
     pass
+
+
+def bearer_user(db: Session, token: str, settings: Settings) -> User | None:
+    try:
+        user_id = read_subject(token, settings)
+    except (jwt.InvalidTokenError, ValueError):
+        return None
+    user = db.get(User, user_id)
+    if user is None or (user.is_eval and not settings.eval_enabled):
+        return None
+    return user
 
 
 def signup(session: Session, data: Signup) -> User:

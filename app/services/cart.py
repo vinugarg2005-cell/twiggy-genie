@@ -33,6 +33,11 @@ def lock_cart(db: Session, user_id):
     return user, cart
 
 
+def view_cart(db, user_id, speed):
+    user, basket = lock_cart(db, user_id)
+    return current(db, user, basket, speed, allow_invalid=True)
+
+
 def quantities(db, cart):
     return dict(
         db.execute(

@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     delivery_speed_kmph: float = Field(default=25, gt=0, allow_inf_nan=False)
     confirmation_ttl_seconds: int = Field(default=300, gt=0)
     simulation_seconds: tuple[int, int, int, int] = (30, 90, 180, 300)
+    mcp_allowed_hosts: list[str] = ["127.0.0.1:*", "localhost:*", "[::1]:*"]
+    mcp_allowed_origins: list[str] = ["http://127.0.0.1:*", "http://localhost:*", "http://[::1]:*"]
 
     @field_validator("simulation_seconds")
     @classmethod
