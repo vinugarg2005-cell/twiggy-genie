@@ -1,6 +1,6 @@
 # Twiggy Genie
 
-The AccioJob India AI Open 2026 backend includes accounts, evaluation tokens, catalog search, a single-restaurant cart and simulated checkout, tracking and cancellation. The [Phase 4 chat API](#conversational-agent) uses LangGraph, OpenAI and the authenticated [remote MCP server](#remote-mcp-server). Orders are simulated. Payments, couriers and the frontend are outside this phase.
+The AccioJob India AI Open 2026 backend includes accounts, evaluation tokens, catalog search, a single-restaurant cart and simulated checkout, tracking and cancellation. The [Phase 4 chat API](#conversational-agent) uses LangGraph, OpenAI and the authenticated [remote MCP server](#remote-mcp-server). Orders are simulated. The React frontend is included in Phase 5. Payments and courier integrations remain outside the simulator.
 
 For an existing checkout, run `uv sync --locked`, activate the virtual environment and run `alembic upgrade head`. Keep the existing `.env` and database. Phase 4 adds migration 0004. Run `python -m scripts.setup_checkpoints` after Alembic, then set `OPENAI_API_KEY` in the ignored local environment. A previously seeded catalog needs no reimport.
 
@@ -281,3 +281,45 @@ The last command checks account access to the configured model before making bil
 The official Pune example requests a Paneer Biryani absent from that city's menu. The Bengaluru example names Spice House 7, absent from the catalog. Genie reports no eligible match. Separate controlled tests exercise high-value approval and injected descriptions. The scripted cases check orchestration and policy behavior and do not measure live model accuracy.
 
 Search considers up to three matching restaurants and displays up to five dishes. Tracking uses the last verified order in this conversation or an explicit order UUID. English action phrases and clear quantities work best. Ambiguous instructions can require another turn.
+
+## React frontend
+
+Phase 5 adds a responsive React, TypeScript, Vite and Tailwind interface in [frontend](frontend/). It includes signup, login, editable preferences, conversation history, authenticated SSE chat, verified food cards, a live cart, explicit approvals and simulated order tracking. Desktop shows three panels. Mobile uses conversation and cart drawers. Order history refreshes every ten seconds.
+
+Use Node 22.12 or later. The backend must have a seeded catalog, migrations, checkpoint tables and a configured OpenAI key.
+
+```sh
+npm ci --prefix frontend
+npm run dev --prefix frontend
+```
+
+Vite serves the development app on port 5173 and proxies /api to the existing backend on port 8000. No API keys belong in Vite variables. The browser uses only relative API paths.
+
+For the production build, serve the app and API from the same origin.
+
+```sh
+npm run build --prefix frontend
+SERVE_FRONTEND=true uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+The optional static mount follows all API, health and MCP routes. Startup fails if the build is missing. Use an HTTPS reverse proxy for public hosting, preserve Authorization headers, disable response buffering for chat SSE and allow at least 120 seconds for streaming requests. Keep the backend and MCP URL aligned. No CORS change is required for this same-origin setup. Public deployment has not been performed.
+
+Tokens live only in browser memory. Reloading requires login again. Logout clears customer state and aborts a pending stream, while any operation already received by the backend may still finish. A 401 also clears the session. The UI never retries writes automatically. After a lost stream it refreshes commerce state and shows an uncertainty notice. Chat restrictions persist on the server. Budget edits rejected through cart controls can be requested through Genie to obtain a bound approval.
+
+### Browser verification
+
+The Playwright tests use the actual backend and OpenAI. They create synthetic accounts and simulated orders in the configured local database. Run them only against a development database. They incur model usage. No API responses are mocked. Chromium mobile emulation verifies a 390px viewport and desktop uses 1440px. Safari and physical devices have not been tested.
+
+```sh
+npm exec --prefix frontend playwright -- install chromium
+npm run build --prefix frontend
+SERVE_FRONTEND=true MCP_SERVER_URL=http://127.0.0.1:8001/mcp \
+  uvicorn app.main:app --host 127.0.0.1 --port 8001 --no-access-log
+# In another terminal
+npm test --prefix frontend
+npm run format:check --prefix frontend
+```
+
+Browser screenshots and reports are ignored by Git. Tests cover signup, login, preferences, recommendations, multi-turn edits, cart controls, rejection, confirmed ordering, cancellation, history recovery, distinct budget and high-value decisions and session clearing on a real backend 401. Existing backend tests remain available through `python -m pytest -q`.
+
+The principal frontend files are [App.tsx](frontend/src/App.tsx), [api.ts](frontend/src/api.ts), [style.css](frontend/src/style.css) and [live browser tests](frontend/tests/live.spec.ts). The API module handles bearer headers, typed responses and incremental SSE frames. React renders catalog text as text without HTML injection.

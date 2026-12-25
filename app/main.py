@@ -1,6 +1,9 @@
+from pathlib import Path
+
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from starlette.routing import Route
 
 from app.api import cart, chat, discovery, orders
@@ -35,6 +38,15 @@ def create_app(*, mcp_engine=None, settings=None) -> FastAPI:
     @app.get("/health")
     def health():
         return {"status": "ok"}
+
+    if (settings or get_settings()).serve_frontend:
+        app.mount(
+            "/",
+            StaticFiles(
+                directory=Path(__file__).resolve().parent.parent / "frontend" / "dist", html=True
+            ),
+            name="frontend",
+        )
 
     return app
 

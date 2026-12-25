@@ -10,6 +10,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", hide_input_in_errors=True)
 
+    serve_frontend: bool = False
     agent_enabled: bool = True
     llm_provider: Literal["openai"] = "openai"
     llm_model: str = "gpt-5.4-mini"
