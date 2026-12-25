@@ -87,3 +87,21 @@ async def test_specific_dish_in_clarification_uses_read_only_search(chat):
     assert reply["assistant_message"]["cards"]
     assert {t["name"] for t in reply["tools"]} == {"search_restaurants", "get_menu"}
     assert not reply["pending_approval"]
+
+
+async def test_duplicate_dish_and_cuisine_filters_do_not_hide_safe_matches(chat):
+    c = await chat(allergens=["peanut"])
+    reply = await c.send(
+        "Show me masala dosa below ₹400",
+        intent="recommend",
+        dish="Masala Dosa",
+        cuisine="masala dosa",
+        max_budget=400,
+    )
+    cards = reply["assistant_message"]["cards"]
+    assert cards and all(
+        "masala dosa" in d["name"].lower()
+        and float(d["price"]) <= 400
+        and "peanut" not in d["allergens"]
+        for d in cards
+    )

@@ -121,6 +121,15 @@ async def change_cart(ctx, cart, tool, args, description, checkout, rules):
 
 
 async def discover(ctx, p, rules, *, restaurant=None):
+    # A single term may be extracted twice. For read-only recommendations,
+    # try the dish and then the category instead of requiring both to match.
+    if (
+        p.intent == "recommend"
+        and p.dish
+        and p.cuisine
+        and p.dish.strip().casefold() == p.cuisine.strip().casefold()
+    ):
+        p = p.model_copy(update={"cuisine": None})
     filters = {**rules, "sort_by": p.sort_by}
     for field, key in [
         ("dish", "dish_name"),
