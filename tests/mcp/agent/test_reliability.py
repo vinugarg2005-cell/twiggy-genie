@@ -63,3 +63,27 @@ async def test_select_and_preview_does_not_place(chat, http):
     assert reply["pending_approval"]["type"] == "PLACE_ORDER"
     assert (await http.get("/api/orders", headers=c.headers)).json() == []
     assert (await c.send("no"))["pending_approval"] is None
+
+
+async def test_vague_taste_with_profile_is_still_ambiguous(chat):
+    c = await chat()
+    reply = await c.send("Anything tasty please", intent="recommend", diet="veg")
+    assert not reply["tools"]
+    assert not reply["assistant_message"]["cards"]
+    assert reply["assistant_message"]["content"].count("?") == 1
+
+
+async def test_meal_in_dish_slot_is_not_a_literal_menu_filter(chat, http):
+    c = await chat()
+    reply = await c.send("Get me a Jain dinner", intent="add", dish="dinner", diet="jain")
+    cards = reply["assistant_message"]["cards"]
+    assert cards and all(d["jain_friendly"] for d in cards)
+    assert not (await http.get("/api/cart", headers=c.headers)).json()["items"]
+
+
+async def test_specific_dish_in_clarification_uses_read_only_search(chat):
+    c = await chat()
+    reply = await c.send("Masala dosa for four", intent="clarify", dish="masala dosa", quantity=4)
+    assert reply["assistant_message"]["cards"]
+    assert {t["name"] for t in reply["tools"]} == {"search_restaurants", "get_menu"}
+    assert not reply["pending_approval"]

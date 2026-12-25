@@ -223,10 +223,67 @@ async def edit(ctx, p, cart, rules, previous):
     return await change_cart(ctx, cart, tool, args, change, False, rules)
 
 
+def normalize_search(p, text):
+    """Resolve ambiguous planner output to read-only discovery or a question."""
+    if p.intent not in {"recommend", "clarify", "add", "order"} or p.selection:
+        return p
+    words = set(re.findall(r"\w+", text))
+    vague = {
+        "a",
+        "an",
+        "any",
+        "anything",
+        "can",
+        "delicious",
+        "eat",
+        "food",
+        "for",
+        "get",
+        "good",
+        "great",
+        "have",
+        "i",
+        "like",
+        "me",
+        "nice",
+        "please",
+        "some",
+        "something",
+        "tasty",
+        "to",
+        "want",
+        "would",
+        "yummy",
+    }
+    if words and words <= vague:
+        return p.model_copy(update={"intent": "clarify"})
+    meal = r"\b(breakfast|brunch|lunch|dinner|food|snack|meal)\b"
+    if re.search(meal, text):
+        # Meal occasions are not literal catalog filters. Don't auto-add an
+        # arbitrary dish when removing an overly narrow planner filter.
+        generic = {
+            field: None
+            for field in ("dish", "cuisine")
+            if re.fullmatch(meal, (getattr(p, field) or "").strip().casefold())
+        }
+        if generic:
+            return p.model_copy(update={**generic, "intent": "recommend"})
+        if (
+            p.intent == "clarify"
+            and re.search(r"\b(veg|vegetarian|jain|eggetarian|nonveg|allergic|free)\b", text)
+            and (p.diet or p.exclude_allergens)
+        ):
+            return p.model_copy(update={"intent": "recommend"})
+    if p.intent == "clarify" and p.dish and p.dish.casefold() in text:
+        return p.model_copy(update={"intent": "recommend"})
+    return p
+
+
 async def execute(ctx, state, p):
+    text = state["text"].casefold()
+    p = normalize_search(p, text)
     intent = p.intent
     rules = state["rules"]
-    text = state["text"].casefold()
     ordinal = ("first", "second", "third", "fourth", "fifth")[(p.selection or 1) - 1]
     # A request can combine choosing a displayed option with a preview.
     # Only resolve a checkout proposal into an edit with an explicit selection.
@@ -241,13 +298,6 @@ async def execute(ctx, state, p):
         )
     ):
         intent = "order"
-    if (
-        intent == "clarify"
-        and re.search(r"\b(breakfast|lunch|dinner|food|snack|meal)\b", text)
-        and re.search(r"\b(veg|vegetarian|jain|eggetarian|nonveg|allergic|free)\b", text)
-        and (p.diet or p.exclude_allergens)
-    ):
-        intent = "recommend"
     # A planner proposal alone does not establish a request to change the cart.
     if intent in {"add", "order", "quantity", "remove", "replace", "checkout", "cancel"}:
         verbs = {
