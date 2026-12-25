@@ -234,6 +234,17 @@ async def edit(ctx, p, cart, rules, previous):
 
 def normalize_search(p, text):
     """Resolve ambiguous planner output to read-only discovery or a question."""
+    if (
+        p.intent == "restaurants"
+        and p.dish
+        and p.dish.casefold() in text
+        and p.quantity
+        and not p.restaurant
+        and not re.search(r"\b(where|places?|restaurants?|cafes?|outlets?|shops?|who)\b", text)
+    ):
+        # Serving counts need orderable options. Keep explicit venue queries
+        # as restaurant searches, even if they mention party size.
+        return p.model_copy(update={"intent": "recommend"})
     if p.intent not in {"recommend", "clarify", "add", "order"} or p.selection:
         return p
     words = set(re.findall(r"\w+", text))

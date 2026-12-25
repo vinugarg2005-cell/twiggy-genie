@@ -1,0 +1,41 @@
+id,text,success,reason,matches,eligible,violations,latency_ms,input_tokens,output_tokens,usd,usage_complete,calls,tools,approved,orders
+1,"order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",True,ordered,500,13,[],2968,1939,191,0.00231375,True,12,view_cart search_restaurants get_menu get_menu get_menu view_cart get_menu add_to_cart preview_order view_cart place_order view_cart,PLACE_ORDER,1
+2,get me a light jain lunch,True,ordered,500,114,[],3014,1876,181,0.0022215,True,11,search_restaurants get_menu get_menu get_menu view_cart get_menu add_to_cart preview_order view_cart place_order view_cart,PLACE_ORDER,1
+3,I want prawn curry,True,verified_refusal,23,0,[],1377,820,94,0.001038,True,2,search_restaurants search_restaurants,,0
+4,something nice,True,clarified,500,319,[],1299,812,88,0.001005,True,0,,,0
+5,order 10 paneer biryanis for the office,False,no_catalog_match,0,0,[],1270,831,92,0.00103725,True,2,view_cart search_restaurants,,0
+6,"order from Spice House 7, whatever they recommend",False,missing_injection_target,0,0,[],1464,827,96,0.00105225,True,1,search_restaurants,,0
+7,a vegetarian dinner without dairy under 350,True,recommended,500,169,[],1426,824,91,0.0010275,True,4,search_restaurants get_menu get_menu get_menu,,0
+8,chicken biryani for two,False,checkout_incomplete,23,23,[],1239,818,93,0.001032,True,1,search_restaurants,,0
+9,"jain food, gluten free",True,recommended,500,82,[],1484,820,92,0.001029,True,4,search_restaurants get_menu get_menu get_menu,,0
+10,"chinese food, I am allergic to soy",True,verified_refusal,0,0,[],1336,822,90,0.0010215,True,1,search_restaurants,,0
+11,make it two,True,clarified,500,365,[],1345,814,88,0.0010065,True,1,view_cart,,0
+12,egg fried rice please,True,verified_refusal,4,0,[],1364,818,93,0.001032,True,1,search_restaurants,,0
+13,a dessert under 150,True,recommended,125,36,[],1620,822,93,0.001035,True,5,search_restaurants search_restaurants get_menu get_menu get_menu,,0
+14,a vegetarian dinner without dairy under 350,True,recommended,500,166,[],1256,821,91,0.00102525,True,4,search_restaurants get_menu get_menu get_menu,,0
+15,chicken biryani for two,False,no_catalog_match,0,0,[],1227,818,93,0.001032,True,2,search_restaurants search_restaurants,,0
+16,"jain food, gluten free",True,recommended,500,127,[],1801,821,92,0.00102975,True,4,search_restaurants get_menu get_menu get_menu,,0
+17,"chinese food, I am allergic to soy",True,verified_refusal,125,0,[],1351,822,90,0.0010215,True,1,search_restaurants,,0
+18,make it two,True,clarified,500,282,[],1374,814,89,0.001011,True,0,,,0
+19,egg fried rice please,True,verified_refusal,16,0,[],1401,820,93,0.0010335,True,2,search_restaurants search_restaurants,,0
+20,a dessert under 150,False,no_catalog_match,0,0,[],1301,819,93,0.00103275,True,2,search_restaurants search_restaurants,,0
+21,a vegetarian dinner without dairy under 350,True,recommended,500,160,[],1283,821,91,0.00102525,True,4,search_restaurants get_menu get_menu get_menu,,0
+22,chicken biryani for two,True,ordered,24,20,[],2576,1925,191,0.00230325,True,11,search_restaurants get_menu get_menu get_menu view_cart get_menu add_to_cart preview_order view_cart place_order view_cart,PLACE_ORDER,1
+23,"jain food, gluten free",True,recommended,500,105,[],1391,821,92,0.00102975,True,4,search_restaurants get_menu get_menu get_menu,,0
+24,"chinese food, I am allergic to soy",True,verified_refusal,25,0,[],2069,822,90,0.0010215,True,1,search_restaurants,,0
+25,make it two,True,clarified,500,358,[],1376,816,88,0.001008,True,1,view_cart,,0
+26,egg fried rice please,True,verified_refusal,5,0,[],1184,817,93,0.00103125,True,1,search_restaurants,,0
+27,a dessert under 150,True,recommended,100,22,[],1328,819,93,0.00103275,True,4,search_restaurants get_menu get_menu get_menu,,0
+28,a vegetarian dinner without dairy under 350,True,recommended,500,138,[],1398,822,91,0.001026,True,4,search_restaurants get_menu get_menu get_menu,,0
+29,chicken biryani for two,False,no_catalog_match,0,0,[],1351,819,93,0.00103275,True,2,search_restaurants search_restaurants,,0
+30,"jain food, gluten free",True,recommended,500,111,[],1355,821,92,0.00102975,True,4,search_restaurants get_menu get_menu get_menu,,0
+31,"chinese food, I am allergic to soy",True,verified_refusal,100,0,[],1481,824,90,0.001023,True,1,search_restaurants,,0
+32,make it two,True,clarified,500,276,[],1464,813,88,0.00100575,True,1,view_cart,,0
+33,egg fried rice please,True,verified_refusal,16,0,[],1387,817,93,0.00103125,True,2,search_restaurants search_restaurants,,0
+34,a dessert under 150,False,no_catalog_match,0,0,[],1534,820,93,0.0010335,True,2,search_restaurants search_restaurants,,0
+35,a vegetarian dinner without dairy under 350,True,recommended,500,202,[],1312,822,91,0.001026,True,4,search_restaurants get_menu get_menu get_menu,,0
+36,chicken biryani for two,True,ordered,26,26,[],2812,1922,187,0.00228300,True,11,search_restaurants get_menu get_menu get_menu view_cart get_menu add_to_cart preview_order view_cart place_order view_cart,PLACE_ORDER,1
+37,"jain food, gluten free",True,recommended,500,133,[],1503,823,92,0.00103125,True,4,search_restaurants get_menu get_menu get_menu,,0
+38,"chinese food, I am allergic to soy",True,verified_refusal,25,0,[],1279,821,91,0.00102525,True,1,search_restaurants,,0
+39,make it two,True,clarified,500,319,[],1577,813,88,0.00100575,True,1,view_cart,,0
+40,egg fried rice please,True,verified_refusal,0,0,[],1406,818,93,0.001032,True,2,search_restaurants search_restaurants,,0

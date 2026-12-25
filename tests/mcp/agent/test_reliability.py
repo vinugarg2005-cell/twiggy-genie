@@ -105,3 +105,15 @@ async def test_duplicate_dish_and_cuisine_filters_do_not_hide_safe_matches(chat)
         and "peanut" not in d["allergens"]
         for d in cards
     )
+
+
+async def test_serving_count_needs_menu_options_unless_user_asks_for_venues(chat):
+    c = await chat()
+    plan = {"intent": "restaurants", "dish": "dosa", "quantity": 3}
+    reply = await c.send("Dosa for three", **plan)
+    cards = reply["assistant_message"]["cards"]
+    assert cards and all(d["is_orderable"] for d in cards)
+    assert not reply["pending_approval"]
+    venues = await c.send("Which places serve dosa for three?", **plan)
+    assert [t["name"] for t in venues["tools"]] == ["search_restaurants"]
+    assert venues["assistant_message"]["cards"]
