@@ -11,6 +11,11 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", hide_input_in_errors=True)
 
     serve_frontend: bool = False
+    llm_limits_enabled: bool = False
+    llm_user_per_minute: int = Field(20, gt=0)
+    llm_user_per_day: int = Field(200, gt=0)
+    llm_global_per_day: int = Field(2000, gt=0)
+    llm_max_concurrent: int = Field(8, gt=0)
     agent_enabled: bool = True
     llm_provider: Literal["openai"] = "openai"
     llm_model: str = "gpt-5.4-mini"
@@ -40,6 +45,15 @@ class Settings(BaseSettings):
         return value
 
     database_url: SecretStr
+
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def postgres_driver(cls, value):
+        raw = value.get_secret_value() if isinstance(value, SecretStr) else str(value)
+        if raw.startswith(("postgres://", "postgresql://")):
+            raw = "postgresql+psycopg://" + raw.split("://", 1)[1]
+        return SecretStr(raw)
+
     jwt_secret: SecretStr = Field(min_length=32)
     access_token_minutes: int = Field(default=60, gt=0)
     eval_enabled: bool = False

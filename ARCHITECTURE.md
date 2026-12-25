@@ -1,5 +1,7 @@
 # Twiggy Genie architecture
 
+Phase 6B adds a single-origin production image and managed PostgreSQL release configuration described in [DEPLOYMENT.md](DEPLOYMENT.md). Migration 0005 adds model admission reservations. A transaction advisory lock serializes user/global rolling-window and concurrent-run checks before an agent run can call OpenAI. Approval resumes and cached request responses retain their existing path without consuming model quota. Limits are enabled explicitly in the production blueprint. PostgreSQL stores checkpoints, conversations, approvals and commerce state across container restarts.
+
 FastAPI serves commerce handlers with a SQLAlchemy 2 session per request. Chat execution uses asynchronous PostgreSQL and HTTP clients. PostgreSQL 16 owns integrity constraints and transaction isolation. Alembic owns schema creation. Application startup validates configuration and never creates tables.
 
 ## Request flow

@@ -1,5 +1,11 @@
 # AI usage
 
+## Phase 6B preparation
+
+Codex rechecked all six failed cases across the complete official catalog, including dessert dish names in every cuisine. The saved catalog audit includes the complete name inventory and 325 dessert matches, with none in Mumbai or Hyderabad. No dataset values or historical scores were changed.
+
+Codex prepared the Docker image, Render blueprint, readiness check, release script, PostgreSQL-backed model admission limits and deployment verification scripts. The production container passed the eight-tool official MCP client exercise, real OpenAI checkpoint recovery after restart and four desktop/mobile browser checks. A restart verifier failure exposed a changing Docker host port, fixed by assigning a stable port. Hosting has not been purchased or deployed. Public verification remains pending approval and access. See DEPLOYMENT.md for actual checks and cost estimates.
+
 ## Phase 1
 
 OpenAI Codex assisted with repository inspection, the architecture proposal, backend code, database migration, test design, local verification and documentation. The project owner approved the architecture and specified the diet vocabulary, spice range, deployable evaluation access, location fallback, confirmation requirements and scope.

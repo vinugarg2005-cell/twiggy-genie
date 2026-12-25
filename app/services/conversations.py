@@ -15,6 +15,7 @@ from app.agent.graph import build
 from app.agent.mcp_client import VIOLATIONS, ToolError, connect
 from app.core.exceptions import CommerceError
 from app.schemas.chat import Decision, MessageView, Metrics, Reply
+from app.services.usage_limits import admit
 
 logger = logging.getLogger(__name__)
 
@@ -245,6 +246,9 @@ async def run_turn(url, cid, owner, settings, provider, token, body, approval_id
                 raise CommerceError("STALE_APPROVAL", "Review the current approval")
             ctx.decision = {"decision": decision, "approval_id": str(pending["id"])}
         async with db.transaction():
+            needs_model = not button and not decision
+            if settings.llm_limits_enabled and needs_model:
+                await admit(db, owner, settings)
             if pending and not decision:
                 await db.execute(
                     "UPDATE agent_approvals SET status='SUPERSEDED' WHERE id=%s", (pending["id"],)
@@ -255,5 +259,10 @@ async def run_turn(url, cid, owner, settings, provider, token, body, approval_id
                 (ctx.run_id, cid, request_id, fingerprint),
             )
             await save_message(ctx, "user", text, [])
+            if settings.llm_limits_enabled and needs_model:
+                await db.execute(
+                    "INSERT INTO llm_admissions (run_id,user_id) VALUES (%s,%s)",
+                    (ctx.run_id, owner),
+                )
         emit("run.started", {"run_id": str(ctx.run_id)})
         return await process(ctx, row["thread_id"], token, text)

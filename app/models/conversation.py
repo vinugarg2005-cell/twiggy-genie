@@ -62,3 +62,12 @@ class AgentToolCall(Record, Base):
     name: Mapped[str]
     status: Mapped[str]
     latency_ms: Mapped[int | None]
+
+
+class LLMAdmission(Base):
+    __tablename__ = "llm_admissions"
+    run_id: Mapped[UUID] = mapped_column(ForeignKey("agent_runs.id"), primary_key=True)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), index=True
+    )

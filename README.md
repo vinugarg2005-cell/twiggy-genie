@@ -1,5 +1,7 @@
 # Twiggy Genie
 
+Phase 6B production preparation is documented in [DEPLOYMENT.md](DEPLOYMENT.md). The single-service Docker image, Render blueprint, managed-database release command and shared model usage limits are prepared. Hosting approval and account access are pending, so there is no verified public URL yet. Production evaluation-token requests use the same `/api/eval/token` JSON contract described below on the eventual HTTPS origin. Use signup or a fresh evaluation token instead of shared demo credentials.
+
 The AccioJob India AI Open 2026 backend includes accounts, evaluation tokens, catalog search, a single-restaurant cart and simulated checkout, tracking and cancellation. The [Phase 4 chat API](#conversational-agent) uses LangGraph, OpenAI and the authenticated [remote MCP server](#remote-mcp-server). Orders are simulated. The React frontend is included in Phase 5. Payments and courier integrations remain outside the simulator.
 
 For an existing checkout, run `uv sync --locked`, activate the virtual environment and run `alembic upgrade head`. Keep the existing `.env` and database. Phase 4 adds migration 0004. Run `python -m scripts.setup_checkpoints` after Alembic, then set `OPENAI_API_KEY` in the ignored local environment. A previously seeded catalog needs no reimport.

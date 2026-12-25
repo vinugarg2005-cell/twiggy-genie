@@ -1,0 +1,42 @@
+# Apply only after approval of paid hosting. OpenAI key is entered as a secret.
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: docker
+    plan: starter
+    region: singapore
+    autoDeployTrigger: "off"
+    healthCheckPath: /ready
+    preDeployCommand: python -m scripts.production release
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: twiggy-genie-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: SERVE_FRONTEND
+        value: "true"
+      - key: EVAL_ENABLED
+        value: "true"
+      - key: AGENT_ENABLED
+        value: "true"
+      - key: LLM_LIMITS_ENABLED
+        value: "true"
+      - key: LLM_GLOBAL_PER_DAY
+        value: "2000"
+      - key: LLM_USER_PER_DAY
+        value: "200"
+      - key: LLM_USER_PER_MINUTE
+        value: "20"
+      - key: LLM_MAX_CONCURRENT
+        value: "8"
+databases:
+  - name: twiggy-genie-db
+    plan: basic-256mb
+    region: singapore
+    postgresMajorVersion: "16"
+    diskSizeGB: 5
+    ipAllowList: []

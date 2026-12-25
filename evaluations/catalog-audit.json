@@ -1,0 +1,4729 @@
+{
+  "hashes": {
+    "dishes.json": "c83e1dea36bc499cc46e5b01205694a7c3315d16720ab6caea08b3ed15b15c23",
+    "intents.json": "9135aee90a94cc974c912253203610d96d07e3c94f9afa4b1b42bd012df0a2bc",
+    "restaurants.json": "4b5456c2fc5d90e8f641a93bf0ed376503597e3eab25f3b7b5b1142235eaed08"
+  },
+  "restaurants": 120,
+  "dishes": 3000,
+  "paneer_biryani_pune": [],
+  "chicken_biryani_delhi_pune": [],
+  "spice_house_7_all_cities": [],
+  "dessert_terms_reviewed": [
+    "brownie",
+    "custard",
+    "jamun",
+    "rasmalai",
+    "chikki",
+    "kheer",
+    "halwa",
+    "ice cream",
+    "kulfi",
+    "cake",
+    "jalebi",
+    "rasgulla",
+    "sweet"
+  ],
+  "desserts_all_cuisines": [
+    {
+      "dish_id": "D0151",
+      "name": "Rasmalai",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0152",
+      "name": "Rasmalai",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0153",
+      "name": "Fruit Custard",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0154",
+      "name": "Fruit Custard",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "223",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0155",
+      "name": "Fruit Custard",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0156",
+      "name": "Peanut Chikki (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "223",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0157",
+      "name": "Gulab Jamun (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "186",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0158",
+      "name": "Rasmalai (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0159",
+      "name": "Chocolate Brownie (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "223",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0160",
+      "name": "Rasmalai (Large)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "223",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0161",
+      "name": "Chocolate Brownie (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "223",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0162",
+      "name": "Gulab Jamun (Large)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0163",
+      "name": "Fruit Custard (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "223",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0164",
+      "name": "Peanut Chikki (Large)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0165",
+      "name": "Chocolate Brownie (Special)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "186",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0166",
+      "name": "Gulab Jamun (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "186",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0167",
+      "name": "Peanut Chikki (Large)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0168",
+      "name": "Peanut Chikki (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "223",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0169",
+      "name": "Gulab Jamun (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0170",
+      "name": "Chocolate Brownie (Special)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "186",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0171",
+      "name": "Rasmalai (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0172",
+      "name": "Rasmalai (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0173",
+      "name": "Fruit Custard (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0174",
+      "name": "Fruit Custard (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "186",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0175",
+      "name": "Fruit Custard (Special)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0551",
+      "name": "Peanut Chikki",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0552",
+      "name": "Rasmalai",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0553",
+      "name": "Rasmalai",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0554",
+      "name": "Rasmalai",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0555",
+      "name": "Rasmalai",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0556",
+      "name": "Chocolate Brownie (Large)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0557",
+      "name": "Gulab Jamun (Regular)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0558",
+      "name": "Peanut Chikki (Large)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0559",
+      "name": "Fruit Custard (Regular)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0560",
+      "name": "Chocolate Brownie (Special)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0561",
+      "name": "Chocolate Brownie (Special)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0562",
+      "name": "Fruit Custard (Special)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0563",
+      "name": "Gulab Jamun (Regular)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0564",
+      "name": "Chocolate Brownie (Special)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0565",
+      "name": "Fruit Custard (Regular)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0566",
+      "name": "Peanut Chikki (Regular)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0567",
+      "name": "Peanut Chikki (Regular)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0568",
+      "name": "Gulab Jamun (Combo)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0569",
+      "name": "Gulab Jamun (Combo)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0570",
+      "name": "Fruit Custard (Regular)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0571",
+      "name": "Peanut Chikki (Regular)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0572",
+      "name": "Rasmalai (Regular)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0573",
+      "name": "Rasmalai (Large)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0574",
+      "name": "Rasmalai (Regular)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0575",
+      "name": "Rasmalai (Special)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0751",
+      "name": "Gulab Jamun",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0752",
+      "name": "Chocolate Brownie",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0753",
+      "name": "Fruit Custard",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0754",
+      "name": "Peanut Chikki",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0755",
+      "name": "Fruit Custard",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0756",
+      "name": "Peanut Chikki (Special)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0757",
+      "name": "Fruit Custard (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0758",
+      "name": "Fruit Custard (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0759",
+      "name": "Gulab Jamun (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0760",
+      "name": "Gulab Jamun (Special)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0761",
+      "name": "Rasmalai (Special)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0762",
+      "name": "Rasmalai (Special)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0763",
+      "name": "Peanut Chikki (Large)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0764",
+      "name": "Chocolate Brownie (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0765",
+      "name": "Chocolate Brownie (Large)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0766",
+      "name": "Peanut Chikki (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0767",
+      "name": "Rasmalai (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0768",
+      "name": "Gulab Jamun (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0769",
+      "name": "Rasmalai (Large)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0770",
+      "name": "Chocolate Brownie (Special)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0771",
+      "name": "Gulab Jamun (Large)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0772",
+      "name": "Chocolate Brownie (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0773",
+      "name": "Fruit Custard (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0774",
+      "name": "Peanut Chikki (Large)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0775",
+      "name": "Fruit Custard (Special)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D0951",
+      "name": "Gulab Jamun",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": false
+    },
+    {
+      "dish_id": "D0952",
+      "name": "Chocolate Brownie",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": false
+    },
+    {
+      "dish_id": "D0953",
+      "name": "Rasmalai",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": false
+    },
+    {
+      "dish_id": "D0954",
+      "name": "Peanut Chikki",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": false
+    },
+    {
+      "dish_id": "D0955",
+      "name": "Gulab Jamun",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": false
+    },
+    {
+      "dish_id": "D0956",
+      "name": "Peanut Chikki (Large)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": false
+    },
+    {
+      "dish_id": "D0957",
+      "name": "Rasmalai (Regular)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": false
+    },
+    {
+      "dish_id": "D0958",
+      "name": "Chocolate Brownie (Regular)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": false
+    },
+    {
+      "dish_id": "D0959",
+      "name": "Gulab Jamun (Special)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": false
+    },
+    {
+      "dish_id": "D0960",
+      "name": "Fruit Custard (Large)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": false
+    },
+    {
+      "dish_id": "D0961",
+      "name": "Rasmalai (Combo)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": false
+    },
+    {
+      "dish_id": "D0962",
+      "name": "Chocolate Brownie (Combo)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": false
+    },
+    {
+      "dish_id": "D0963",
+      "name": "Fruit Custard (Regular)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": false
+    },
+    {
+      "dish_id": "D0964",
+      "name": "Rasmalai (Special)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": false
+    },
+    {
+      "dish_id": "D0965",
+      "name": "Peanut Chikki (Special)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": false
+    },
+    {
+      "dish_id": "D0966",
+      "name": "Fruit Custard (Regular)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": false
+    },
+    {
+      "dish_id": "D0967",
+      "name": "Peanut Chikki (Regular)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": false
+    },
+    {
+      "dish_id": "D0968",
+      "name": "Fruit Custard (Special)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": false
+    },
+    {
+      "dish_id": "D0969",
+      "name": "Gulab Jamun (Regular)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": false
+    },
+    {
+      "dish_id": "D0970",
+      "name": "Chocolate Brownie (Large)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": false
+    },
+    {
+      "dish_id": "D0971",
+      "name": "Gulab Jamun (Combo)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": false
+    },
+    {
+      "dish_id": "D0972",
+      "name": "Chocolate Brownie (Regular)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": false
+    },
+    {
+      "dish_id": "D0973",
+      "name": "Rasmalai (Large)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": false
+    },
+    {
+      "dish_id": "D0974",
+      "name": "Peanut Chikki (Large)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": false
+    },
+    {
+      "dish_id": "D0975",
+      "name": "Gulab Jamun (Regular)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": false
+    },
+    {
+      "dish_id": "D1151",
+      "name": "Gulab Jamun",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1152",
+      "name": "Gulab Jamun",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1153",
+      "name": "Chocolate Brownie",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1154",
+      "name": "Peanut Chikki",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1155",
+      "name": "Rasmalai",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1156",
+      "name": "Rasmalai (Large)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1157",
+      "name": "Chocolate Brownie (Large)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1158",
+      "name": "Fruit Custard (Regular)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1159",
+      "name": "Peanut Chikki (Large)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1160",
+      "name": "Chocolate Brownie (Large)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1161",
+      "name": "Fruit Custard (Large)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1162",
+      "name": "Peanut Chikki (Large)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1163",
+      "name": "Gulab Jamun (Large)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1164",
+      "name": "Fruit Custard (Combo)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1165",
+      "name": "Gulab Jamun (Combo)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1166",
+      "name": "Chocolate Brownie (Regular)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1167",
+      "name": "Rasmalai (Large)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1168",
+      "name": "Rasmalai (Large)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1169",
+      "name": "Fruit Custard (Regular)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1170",
+      "name": "Peanut Chikki (Combo)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1171",
+      "name": "Gulab Jamun (Special)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1172",
+      "name": "Gulab Jamun (Large)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1173",
+      "name": "Chocolate Brownie (Special)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1174",
+      "name": "Peanut Chikki (Special)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1175",
+      "name": "Rasmalai (Large)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1351",
+      "name": "Fruit Custard",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1352",
+      "name": "Gulab Jamun",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1353",
+      "name": "Chocolate Brownie",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1354",
+      "name": "Fruit Custard",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1355",
+      "name": "Gulab Jamun",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1356",
+      "name": "Peanut Chikki (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1357",
+      "name": "Chocolate Brownie (Large)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1358",
+      "name": "Rasmalai (Large)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1359",
+      "name": "Fruit Custard (Special)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1360",
+      "name": "Gulab Jamun (Special)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1361",
+      "name": "Chocolate Brownie (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1362",
+      "name": "Chocolate Brownie (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1363",
+      "name": "Peanut Chikki (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1364",
+      "name": "Gulab Jamun (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1365",
+      "name": "Rasmalai (Large)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1366",
+      "name": "Fruit Custard (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1367",
+      "name": "Peanut Chikki (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1368",
+      "name": "Rasmalai (Large)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1369",
+      "name": "Rasmalai (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1370",
+      "name": "Peanut Chikki (Large)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1371",
+      "name": "Fruit Custard (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1372",
+      "name": "Gulab Jamun (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1373",
+      "name": "Chocolate Brownie (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1374",
+      "name": "Fruit Custard (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1375",
+      "name": "Gulab Jamun (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1551",
+      "name": "Fruit Custard",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1552",
+      "name": "Gulab Jamun",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1553",
+      "name": "Fruit Custard",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1554",
+      "name": "Gulab Jamun",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1555",
+      "name": "Rasmalai",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1556",
+      "name": "Fruit Custard (Combo)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1557",
+      "name": "Chocolate Brownie (Special)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1558",
+      "name": "Fruit Custard (Large)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1559",
+      "name": "Gulab Jamun (Special)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1560",
+      "name": "Gulab Jamun (Large)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1561",
+      "name": "Chocolate Brownie (Special)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1562",
+      "name": "Rasmalai (Large)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1563",
+      "name": "Rasmalai (Combo)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1564",
+      "name": "Chocolate Brownie (Large)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1565",
+      "name": "Peanut Chikki (Regular)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1566",
+      "name": "Chocolate Brownie (Regular)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1567",
+      "name": "Rasmalai (Large)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1568",
+      "name": "Peanut Chikki (Large)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1569",
+      "name": "Peanut Chikki (Large)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1570",
+      "name": "Peanut Chikki (Large)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1571",
+      "name": "Fruit Custard (Combo)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1572",
+      "name": "Gulab Jamun (Combo)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1573",
+      "name": "Fruit Custard (Special)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1574",
+      "name": "Gulab Jamun (Regular)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1575",
+      "name": "Rasmalai (Combo)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1951",
+      "name": "Rasmalai",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "186",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1952",
+      "name": "Gulab Jamun",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "186",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1953",
+      "name": "Chocolate Brownie",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "186",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1954",
+      "name": "Peanut Chikki",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "186",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1955",
+      "name": "Rasmalai",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1956",
+      "name": "Fruit Custard (Large)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "223",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1957",
+      "name": "Peanut Chikki (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "186",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1958",
+      "name": "Rasmalai (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1959",
+      "name": "Gulab Jamun (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1960",
+      "name": "Fruit Custard (Large)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "223",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1961",
+      "name": "Chocolate Brownie (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "223",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1962",
+      "name": "Gulab Jamun (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1963",
+      "name": "Fruit Custard (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1964",
+      "name": "Fruit Custard (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1965",
+      "name": "Rasmalai (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "186",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1966",
+      "name": "Peanut Chikki (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1967",
+      "name": "Gulab Jamun (Special)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "223",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1968",
+      "name": "Chocolate Brownie (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "186",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1969",
+      "name": "Peanut Chikki (Large)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "223",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1970",
+      "name": "Chocolate Brownie (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1971",
+      "name": "Rasmalai (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1972",
+      "name": "Gulab Jamun (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "186",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1973",
+      "name": "Chocolate Brownie (Special)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "223",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1974",
+      "name": "Peanut Chikki (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D1975",
+      "name": "Rasmalai (Large)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2151",
+      "name": "Rasmalai",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2152",
+      "name": "Chocolate Brownie",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2153",
+      "name": "Gulab Jamun",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2154",
+      "name": "Rasmalai",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2155",
+      "name": "Peanut Chikki",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2156",
+      "name": "Fruit Custard (Special)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2157",
+      "name": "Fruit Custard (Large)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2158",
+      "name": "Gulab Jamun (Large)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2159",
+      "name": "Gulab Jamun (Regular)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2160",
+      "name": "Peanut Chikki (Large)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2161",
+      "name": "Peanut Chikki (Special)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2162",
+      "name": "Chocolate Brownie (Combo)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2163",
+      "name": "Gulab Jamun (Special)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2164",
+      "name": "Rasmalai (Special)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2165",
+      "name": "Peanut Chikki (Special)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2166",
+      "name": "Chocolate Brownie (Combo)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2167",
+      "name": "Rasmalai (Large)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2168",
+      "name": "Fruit Custard (Special)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2169",
+      "name": "Fruit Custard (Large)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2170",
+      "name": "Chocolate Brownie (Large)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2171",
+      "name": "Rasmalai (Special)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2172",
+      "name": "Chocolate Brownie (Combo)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2173",
+      "name": "Gulab Jamun (Large)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2174",
+      "name": "Rasmalai (Special)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2175",
+      "name": "Peanut Chikki (Special)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2351",
+      "name": "Gulab Jamun",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2352",
+      "name": "Fruit Custard",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2353",
+      "name": "Chocolate Brownie",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2354",
+      "name": "Fruit Custard",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2355",
+      "name": "Gulab Jamun",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2356",
+      "name": "Fruit Custard (Regular)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2357",
+      "name": "Peanut Chikki (Special)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2358",
+      "name": "Chocolate Brownie (Regular)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2359",
+      "name": "Fruit Custard (Combo)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2360",
+      "name": "Rasmalai (Combo)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2361",
+      "name": "Chocolate Brownie (Large)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2362",
+      "name": "Rasmalai (Combo)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2363",
+      "name": "Peanut Chikki (Combo)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2364",
+      "name": "Peanut Chikki (Regular)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2365",
+      "name": "Peanut Chikki (Regular)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2366",
+      "name": "Rasmalai (Regular)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2367",
+      "name": "Chocolate Brownie (Combo)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2368",
+      "name": "Rasmalai (Regular)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2369",
+      "name": "Gulab Jamun (Large)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2370",
+      "name": "Gulab Jamun (Special)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2371",
+      "name": "Gulab Jamun (Special)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2372",
+      "name": "Fruit Custard (Special)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2373",
+      "name": "Chocolate Brownie (Combo)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2374",
+      "name": "Fruit Custard (Regular)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2375",
+      "name": "Gulab Jamun (Large)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2551",
+      "name": "Chocolate Brownie",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "223",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2552",
+      "name": "Peanut Chikki",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "186",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2553",
+      "name": "Gulab Jamun",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "186",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2554",
+      "name": "Gulab Jamun",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "186",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2555",
+      "name": "Rasmalai",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2556",
+      "name": "Rasmalai (Large)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2557",
+      "name": "Peanut Chikki (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "223",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2558",
+      "name": "Chocolate Brownie (Special)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2559",
+      "name": "Chocolate Brownie (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "223",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2560",
+      "name": "Rasmalai (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "223",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2561",
+      "name": "Fruit Custard (Special)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2562",
+      "name": "Peanut Chikki (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2563",
+      "name": "Gulab Jamun (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "223",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2564",
+      "name": "Fruit Custard (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "186",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2565",
+      "name": "Fruit Custard (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "148",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2566",
+      "name": "Gulab Jamun (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "223",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2567",
+      "name": "Rasmalai (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "223",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2568",
+      "name": "Chocolate Brownie (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "223",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2569",
+      "name": "Fruit Custard (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "186",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2570",
+      "name": "Peanut Chikki (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "186",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2571",
+      "name": "Chocolate Brownie (Large)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "186",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2572",
+      "name": "Peanut Chikki (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "223",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2573",
+      "name": "Gulab Jamun (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "186",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2574",
+      "name": "Gulab Jamun (Regular)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "223",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2575",
+      "name": "Rasmalai (Combo)",
+      "city": "Bengaluru",
+      "cuisine": "Desserts",
+      "price": "186",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2751",
+      "name": "Chocolate Brownie",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2752",
+      "name": "Rasmalai",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2753",
+      "name": "Gulab Jamun",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2754",
+      "name": "Peanut Chikki",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2755",
+      "name": "Gulab Jamun",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2756",
+      "name": "Fruit Custard (Special)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2757",
+      "name": "Rasmalai (Combo)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2758",
+      "name": "Chocolate Brownie (Special)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2759",
+      "name": "Fruit Custard (Large)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2760",
+      "name": "Gulab Jamun (Large)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2761",
+      "name": "Rasmalai (Large)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2762",
+      "name": "Gulab Jamun (Special)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2763",
+      "name": "Peanut Chikki (Large)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2764",
+      "name": "Fruit Custard (Large)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2765",
+      "name": "Chocolate Brownie (Special)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2766",
+      "name": "Fruit Custard (Large)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2767",
+      "name": "Peanut Chikki (Combo)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2768",
+      "name": "Chocolate Brownie (Special)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2769",
+      "name": "Peanut Chikki (Regular)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2770",
+      "name": "Rasmalai (Large)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2771",
+      "name": "Chocolate Brownie (Special)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2772",
+      "name": "Rasmalai (Regular)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "126",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2773",
+      "name": "Gulab Jamun (Combo)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2774",
+      "name": "Peanut Chikki (Regular)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "151",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2775",
+      "name": "Gulab Jamun (Combo)",
+      "city": "Delhi",
+      "cuisine": "Desserts",
+      "price": "100",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2951",
+      "name": "Chocolate Brownie",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2952",
+      "name": "Gulab Jamun",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2953",
+      "name": "Chocolate Brownie",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2954",
+      "name": "Gulab Jamun",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2955",
+      "name": "Rasmalai",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2956",
+      "name": "Chocolate Brownie (Special)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2957",
+      "name": "Peanut Chikki (Large)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2958",
+      "name": "Rasmalai (Large)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2959",
+      "name": "Fruit Custard (Special)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2960",
+      "name": "Peanut Chikki (Regular)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2961",
+      "name": "Rasmalai (Special)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2962",
+      "name": "Fruit Custard (Combo)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2963",
+      "name": "Gulab Jamun (Regular)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2964",
+      "name": "Gulab Jamun (Combo)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2965",
+      "name": "Peanut Chikki (Special)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2966",
+      "name": "Rasmalai (Large)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2967",
+      "name": "Chocolate Brownie (Special)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2968",
+      "name": "Fruit Custard (Combo)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2969",
+      "name": "Fruit Custard (Combo)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2970",
+      "name": "Peanut Chikki (Combo)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "peanut"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2971",
+      "name": "Chocolate Brownie (Regular)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2972",
+      "name": "Gulab Jamun (Combo)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "124",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2973",
+      "name": "Chocolate Brownie (Regular)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "egg",
+        "gluten",
+        "dairy"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2974",
+      "name": "Gulab Jamun (Combo)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "156",
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "is_open": true
+    },
+    {
+      "dish_id": "D2975",
+      "name": "Rasmalai (Large)",
+      "city": "Pune",
+      "cuisine": "Desserts",
+      "price": "187",
+      "allergens": [
+        "dairy",
+        "tree_nut"
+      ],
+      "is_open": true
+    }
+  ],
+  "all_names_by_city": {
+    "Bengaluru": [
+      "Aloo Paratha",
+      "Aloo Paratha (Combo)",
+      "Aloo Paratha (Large)",
+      "Aloo Paratha (Regular)",
+      "Aloo Paratha (Special)",
+      "Bhel Puri",
+      "Bhel Puri (Combo)",
+      "Bhel Puri (Large)",
+      "Bhel Puri (Regular)",
+      "Bhel Puri (Special)",
+      "Butter Chicken",
+      "Butter Chicken (Combo)",
+      "Butter Chicken (Large)",
+      "Butter Chicken (Special)",
+      "Chettinad Chicken",
+      "Chettinad Chicken (Combo)",
+      "Chettinad Chicken (Special)",
+      "Chicken Kathi Roll",
+      "Chicken Kathi Roll (Combo)",
+      "Chicken Kathi Roll (Large)",
+      "Chicken Kathi Roll (Regular)",
+      "Chilli Paneer",
+      "Chilli Paneer (Combo)",
+      "Chilli Paneer (Large)",
+      "Chilli Paneer (Regular)",
+      "Chilli Paneer (Special)",
+      "Chocolate Brownie",
+      "Chocolate Brownie (Combo)",
+      "Chocolate Brownie (Large)",
+      "Chocolate Brownie (Regular)",
+      "Chocolate Brownie (Special)",
+      "Chole Bhature",
+      "Chole Bhature (Combo)",
+      "Chole Bhature (Large)",
+      "Chole Bhature (Regular)",
+      "Chole Bhature (Special)",
+      "Dabeli",
+      "Dabeli (Combo)",
+      "Dabeli (Large)",
+      "Dabeli (Regular)",
+      "Dal Makhani",
+      "Dal Makhani (Combo)",
+      "Dal Makhani (Regular)",
+      "Dal Makhani (Special)",
+      "Egg Fried Rice",
+      "Egg Fried Rice (Combo)",
+      "Egg Fried Rice (Large)",
+      "Egg Fried Rice (Regular)",
+      "Egg Fried Rice (Special)",
+      "Fruit Custard",
+      "Fruit Custard (Combo)",
+      "Fruit Custard (Large)",
+      "Fruit Custard (Regular)",
+      "Fruit Custard (Special)",
+      "Gulab Jamun",
+      "Gulab Jamun (Combo)",
+      "Gulab Jamun (Large)",
+      "Gulab Jamun (Regular)",
+      "Gulab Jamun (Special)",
+      "Idli Sambar",
+      "Idli Sambar (Combo)",
+      "Idli Sambar (Regular)",
+      "Jeera Rice",
+      "Jeera Rice (Combo)",
+      "Jeera Rice (Large)",
+      "Jeera Rice (Regular)",
+      "Jeera Rice (Special)",
+      "Kadai Paneer",
+      "Kadai Paneer (Combo)",
+      "Kadai Paneer (Large)",
+      "Kadai Paneer (Regular)",
+      "Kadai Paneer (Special)",
+      "Kung Pao Chicken",
+      "Kung Pao Chicken (Combo)",
+      "Kung Pao Chicken (Large)",
+      "Kung Pao Chicken (Regular)",
+      "Kung Pao Chicken (Special)",
+      "Lemon Rice",
+      "Lemon Rice (Combo)",
+      "Lemon Rice (Large)",
+      "Lemon Rice (Regular)",
+      "Lemon Rice (Special)",
+      "Masala Dosa",
+      "Masala Dosa (Combo)",
+      "Masala Dosa (Large)",
+      "Masala Dosa (Regular)",
+      "Masala Dosa (Special)",
+      "Medu Vada",
+      "Medu Vada (Combo)",
+      "Medu Vada (Large)",
+      "Medu Vada (Regular)",
+      "Medu Vada (Special)",
+      "Mysore Masala Dosa",
+      "Mysore Masala Dosa (Large)",
+      "Mysore Masala Dosa (Regular)",
+      "Mysore Masala Dosa (Special)",
+      "Paneer Butter Masala",
+      "Paneer Butter Masala (Combo)",
+      "Paneer Butter Masala (Large)",
+      "Paneer Butter Masala (Regular)",
+      "Paneer Butter Masala (Special)",
+      "Pani Puri",
+      "Pani Puri (Combo)",
+      "Pani Puri (Large)",
+      "Pani Puri (Regular)",
+      "Pani Puri (Special)",
+      "Pav Bhaji",
+      "Pav Bhaji (Combo)",
+      "Pav Bhaji (Large)",
+      "Pav Bhaji (Regular)",
+      "Pav Bhaji (Special)",
+      "Peanut Chikki",
+      "Peanut Chikki (Combo)",
+      "Peanut Chikki (Large)",
+      "Peanut Chikki (Regular)",
+      "Peanut Chikki (Special)",
+      "Rasmalai",
+      "Rasmalai (Combo)",
+      "Rasmalai (Large)",
+      "Rasmalai (Regular)",
+      "Rasmalai (Special)",
+      "Rava Upma",
+      "Rava Upma (Combo)",
+      "Rava Upma (Regular)",
+      "Rogan Josh",
+      "Rogan Josh (Combo)",
+      "Rogan Josh (Large)",
+      "Rogan Josh (Regular)",
+      "Rogan Josh (Special)",
+      "Schezwan Fried Rice",
+      "Schezwan Fried Rice (Combo)",
+      "Schezwan Fried Rice (Large)",
+      "Schezwan Fried Rice (Regular)",
+      "Schezwan Fried Rice (Special)",
+      "Vada Pav",
+      "Vada Pav (Combo)",
+      "Vada Pav (Large)",
+      "Vada Pav (Regular)",
+      "Vada Pav (Special)",
+      "Veg Hakka Noodles",
+      "Veg Hakka Noodles (Combo)",
+      "Veg Hakka Noodles (Large)",
+      "Veg Hakka Noodles (Regular)",
+      "Veg Hakka Noodles (Special)",
+      "Veg Manchurian",
+      "Veg Manchurian (Combo)",
+      "Veg Manchurian (Large)",
+      "Veg Manchurian (Regular)",
+      "Veg Manchurian (Special)"
+    ],
+    "Chennai": [
+      "Aloo Paratha",
+      "Aloo Paratha (Combo)",
+      "Aloo Paratha (Regular)",
+      "Butter Chicken",
+      "Butter Chicken (Large)",
+      "Chettinad Chicken",
+      "Chettinad Chicken (Combo)",
+      "Chettinad Chicken (Large)",
+      "Chettinad Chicken (Regular)",
+      "Chettinad Chicken (Special)",
+      "Chilli Paneer",
+      "Chilli Paneer (Special)",
+      "Chole Bhature (Combo)",
+      "Chole Bhature (Large)",
+      "Crab Masala",
+      "Crab Masala (Combo)",
+      "Crab Masala (Large)",
+      "Crab Masala (Regular)",
+      "Crab Masala (Special)",
+      "Dal Makhani",
+      "Egg Biryani",
+      "Egg Biryani (Combo)",
+      "Egg Biryani (Large)",
+      "Egg Biryani (Regular)",
+      "Egg Biryani (Special)",
+      "Egg Fried Rice (Combo)",
+      "Egg Fried Rice (Regular)",
+      "Fish Fry",
+      "Fish Fry (Combo)",
+      "Fish Fry (Large)",
+      "Fish Fry (Regular)",
+      "Fish Fry (Special)",
+      "Grilled Chicken Bowl",
+      "Grilled Chicken Bowl (Combo)",
+      "Grilled Chicken Bowl (Large)",
+      "Grilled Chicken Bowl (Regular)",
+      "Grilled Chicken Bowl (Special)",
+      "Hyderabadi Chicken Biryani",
+      "Hyderabadi Chicken Biryani (Combo)",
+      "Hyderabadi Chicken Biryani (Large)",
+      "Hyderabadi Chicken Biryani (Regular)",
+      "Hyderabadi Chicken Biryani (Special)",
+      "Idli Sambar",
+      "Idli Sambar (Combo)",
+      "Idli Sambar (Large)",
+      "Idli Sambar (Regular)",
+      "Idli Sambar (Special)",
+      "Jeera Rice (Combo)",
+      "Jeera Rice (Large)",
+      "Jeera Rice (Regular)",
+      "Kadai Paneer",
+      "Kadai Paneer (Combo)",
+      "Kadai Paneer (Regular)",
+      "Kung Pao Chicken",
+      "Kung Pao Chicken (Large)",
+      "Kung Pao Chicken (Regular)",
+      "Kung Pao Chicken (Special)",
+      "Lemon Rice",
+      "Lemon Rice (Combo)",
+      "Lemon Rice (Large)",
+      "Lemon Rice (Regular)",
+      "Masala Dosa",
+      "Masala Dosa (Combo)",
+      "Masala Dosa (Large)",
+      "Masala Dosa (Regular)",
+      "Masala Dosa (Special)",
+      "Medu Vada",
+      "Medu Vada (Combo)",
+      "Medu Vada (Large)",
+      "Medu Vada (Regular)",
+      "Medu Vada (Special)",
+      "Millet Khichdi",
+      "Millet Khichdi (Combo)",
+      "Millet Khichdi (Large)",
+      "Millet Khichdi (Regular)",
+      "Millet Khichdi (Special)",
+      "Mutton Biryani",
+      "Mutton Biryani (Combo)",
+      "Mutton Biryani (Large)",
+      "Mutton Biryani (Regular)",
+      "Mutton Biryani (Special)",
+      "Mysore Masala Dosa",
+      "Mysore Masala Dosa (Combo)",
+      "Mysore Masala Dosa (Large)",
+      "Mysore Masala Dosa (Regular)",
+      "Mysore Masala Dosa (Special)",
+      "Paneer Biryani",
+      "Paneer Biryani (Combo)",
+      "Paneer Biryani (Large)",
+      "Paneer Biryani (Regular)",
+      "Paneer Biryani (Special)",
+      "Paneer Butter Masala",
+      "Paneer Butter Masala (Combo)",
+      "Paneer Butter Masala (Special)",
+      "Paneer Tikka Salad",
+      "Paneer Tikka Salad (Combo)",
+      "Paneer Tikka Salad (Large)",
+      "Paneer Tikka Salad (Regular)",
+      "Paneer Tikka Salad (Special)",
+      "Prawn Curry",
+      "Prawn Curry (Combo)",
+      "Prawn Curry (Large)",
+      "Prawn Curry (Regular)",
+      "Prawn Curry (Special)",
+      "Quinoa Salad",
+      "Quinoa Salad (Combo)",
+      "Quinoa Salad (Large)",
+      "Quinoa Salad (Regular)",
+      "Quinoa Salad (Special)",
+      "Rava Upma",
+      "Rava Upma (Combo)",
+      "Rava Upma (Large)",
+      "Rava Upma (Regular)",
+      "Rava Upma (Special)",
+      "Rogan Josh",
+      "Rogan Josh (Combo)",
+      "Rogan Josh (Regular)",
+      "Rogan Josh (Special)",
+      "Schezwan Fried Rice (Combo)",
+      "Schezwan Fried Rice (Large)",
+      "Schezwan Fried Rice (Regular)",
+      "Schezwan Fried Rice (Special)",
+      "Sprouts Chaat",
+      "Sprouts Chaat (Combo)",
+      "Sprouts Chaat (Large)",
+      "Sprouts Chaat (Regular)",
+      "Sprouts Chaat (Special)",
+      "Veg Dum Biryani",
+      "Veg Dum Biryani (Combo)",
+      "Veg Dum Biryani (Large)",
+      "Veg Dum Biryani (Regular)",
+      "Veg Dum Biryani (Special)",
+      "Veg Hakka Noodles",
+      "Veg Hakka Noodles (Combo)",
+      "Veg Manchurian",
+      "Veg Manchurian (Large)",
+      "Veg Manchurian (Special)",
+      "Veg Thali (Coastal)",
+      "Veg Thali (Coastal) (Combo)",
+      "Veg Thali (Coastal) (Large)",
+      "Veg Thali (Coastal) (Regular)",
+      "Veg Thali (Coastal) (Special)"
+    ],
+    "Delhi": [
+      "Aloo Paratha",
+      "Aloo Paratha (Combo)",
+      "Aloo Paratha (Large)",
+      "Aloo Paratha (Regular)",
+      "Aloo Paratha (Special)",
+      "Bhel Puri",
+      "Bhel Puri (Combo)",
+      "Bhel Puri (Large)",
+      "Bhel Puri (Regular)",
+      "Bhel Puri (Special)",
+      "Butter Chicken",
+      "Butter Chicken (Combo)",
+      "Butter Chicken (Large)",
+      "Butter Chicken (Regular)",
+      "Butter Chicken (Special)",
+      "Chicken Kathi Roll",
+      "Chicken Kathi Roll (Combo)",
+      "Chicken Kathi Roll (Large)",
+      "Chicken Kathi Roll (Regular)",
+      "Chicken Kathi Roll (Special)",
+      "Chilli Paneer",
+      "Chilli Paneer (Combo)",
+      "Chilli Paneer (Large)",
+      "Chilli Paneer (Regular)",
+      "Chilli Paneer (Special)",
+      "Chocolate Brownie",
+      "Chocolate Brownie (Combo)",
+      "Chocolate Brownie (Large)",
+      "Chocolate Brownie (Regular)",
+      "Chocolate Brownie (Special)",
+      "Chole Bhature",
+      "Chole Bhature (Combo)",
+      "Chole Bhature (Large)",
+      "Chole Bhature (Regular)",
+      "Crab Masala",
+      "Crab Masala (Combo)",
+      "Crab Masala (Large)",
+      "Crab Masala (Regular)",
+      "Crab Masala (Special)",
+      "Dabeli",
+      "Dabeli (Combo)",
+      "Dabeli (Large)",
+      "Dabeli (Regular)",
+      "Dabeli (Special)",
+      "Dal Makhani",
+      "Dal Makhani (Combo)",
+      "Dal Makhani (Large)",
+      "Dal Makhani (Regular)",
+      "Dal Makhani (Special)",
+      "Egg Fried Rice",
+      "Egg Fried Rice (Combo)",
+      "Egg Fried Rice (Large)",
+      "Egg Fried Rice (Regular)",
+      "Egg Fried Rice (Special)",
+      "Fish Fry",
+      "Fish Fry (Combo)",
+      "Fish Fry (Large)",
+      "Fish Fry (Regular)",
+      "Fish Fry (Special)",
+      "Fruit Custard",
+      "Fruit Custard (Combo)",
+      "Fruit Custard (Large)",
+      "Fruit Custard (Regular)",
+      "Fruit Custard (Special)",
+      "Grilled Chicken Bowl",
+      "Grilled Chicken Bowl (Large)",
+      "Grilled Chicken Bowl (Regular)",
+      "Grilled Chicken Bowl (Special)",
+      "Gulab Jamun",
+      "Gulab Jamun (Combo)",
+      "Gulab Jamun (Large)",
+      "Gulab Jamun (Regular)",
+      "Gulab Jamun (Special)",
+      "Jeera Rice",
+      "Jeera Rice (Combo)",
+      "Jeera Rice (Large)",
+      "Jeera Rice (Special)",
+      "Kadai Paneer",
+      "Kadai Paneer (Combo)",
+      "Kadai Paneer (Large)",
+      "Kadai Paneer (Regular)",
+      "Kung Pao Chicken",
+      "Kung Pao Chicken (Combo)",
+      "Kung Pao Chicken (Large)",
+      "Kung Pao Chicken (Regular)",
+      "Kung Pao Chicken (Special)",
+      "Millet Khichdi",
+      "Millet Khichdi (Large)",
+      "Millet Khichdi (Regular)",
+      "Millet Khichdi (Special)",
+      "Paneer Butter Masala",
+      "Paneer Butter Masala (Combo)",
+      "Paneer Butter Masala (Large)",
+      "Paneer Butter Masala (Regular)",
+      "Paneer Butter Masala (Special)",
+      "Paneer Tikka Salad (Regular)",
+      "Paneer Tikka Salad (Special)",
+      "Pani Puri",
+      "Pani Puri (Combo)",
+      "Pani Puri (Large)",
+      "Pani Puri (Regular)",
+      "Pani Puri (Special)",
+      "Pav Bhaji",
+      "Pav Bhaji (Combo)",
+      "Pav Bhaji (Large)",
+      "Pav Bhaji (Regular)",
+      "Pav Bhaji (Special)",
+      "Peanut Chikki",
+      "Peanut Chikki (Combo)",
+      "Peanut Chikki (Large)",
+      "Peanut Chikki (Regular)",
+      "Peanut Chikki (Special)",
+      "Prawn Curry",
+      "Prawn Curry (Combo)",
+      "Prawn Curry (Large)",
+      "Prawn Curry (Regular)",
+      "Prawn Curry (Special)",
+      "Quinoa Salad",
+      "Quinoa Salad (Large)",
+      "Quinoa Salad (Regular)",
+      "Rasmalai",
+      "Rasmalai (Combo)",
+      "Rasmalai (Large)",
+      "Rasmalai (Regular)",
+      "Rasmalai (Special)",
+      "Rogan Josh",
+      "Rogan Josh (Combo)",
+      "Rogan Josh (Large)",
+      "Rogan Josh (Regular)",
+      "Rogan Josh (Special)",
+      "Schezwan Fried Rice",
+      "Schezwan Fried Rice (Combo)",
+      "Schezwan Fried Rice (Large)",
+      "Schezwan Fried Rice (Regular)",
+      "Sprouts Chaat",
+      "Sprouts Chaat (Combo)",
+      "Sprouts Chaat (Special)",
+      "Vada Pav",
+      "Vada Pav (Combo)",
+      "Vada Pav (Large)",
+      "Vada Pav (Regular)",
+      "Vada Pav (Special)",
+      "Veg Hakka Noodles",
+      "Veg Hakka Noodles (Combo)",
+      "Veg Hakka Noodles (Large)",
+      "Veg Hakka Noodles (Regular)",
+      "Veg Manchurian",
+      "Veg Manchurian (Combo)",
+      "Veg Manchurian (Large)",
+      "Veg Manchurian (Regular)",
+      "Veg Manchurian (Special)",
+      "Veg Thali (Coastal)",
+      "Veg Thali (Coastal) (Combo)",
+      "Veg Thali (Coastal) (Large)",
+      "Veg Thali (Coastal) (Regular)",
+      "Veg Thali (Coastal) (Special)"
+    ],
+    "Hyderabad": [
+      "Chettinad Chicken",
+      "Chettinad Chicken (Combo)",
+      "Chettinad Chicken (Large)",
+      "Chettinad Chicken (Regular)",
+      "Chettinad Chicken (Special)",
+      "Crab Masala",
+      "Crab Masala (Combo)",
+      "Crab Masala (Large)",
+      "Crab Masala (Regular)",
+      "Crab Masala (Special)",
+      "Egg Biryani",
+      "Egg Biryani (Combo)",
+      "Egg Biryani (Large)",
+      "Egg Biryani (Regular)",
+      "Egg Biryani (Special)",
+      "Fish Fry",
+      "Fish Fry (Combo)",
+      "Fish Fry (Large)",
+      "Fish Fry (Regular)",
+      "Fish Fry (Special)",
+      "Grilled Chicken Bowl",
+      "Grilled Chicken Bowl (Combo)",
+      "Grilled Chicken Bowl (Large)",
+      "Grilled Chicken Bowl (Regular)",
+      "Grilled Chicken Bowl (Special)",
+      "Hyderabadi Chicken Biryani",
+      "Hyderabadi Chicken Biryani (Combo)",
+      "Hyderabadi Chicken Biryani (Large)",
+      "Hyderabadi Chicken Biryani (Regular)",
+      "Hyderabadi Chicken Biryani (Special)",
+      "Idli Sambar",
+      "Idli Sambar (Combo)",
+      "Idli Sambar (Large)",
+      "Idli Sambar (Regular)",
+      "Idli Sambar (Special)",
+      "Lemon Rice",
+      "Lemon Rice (Combo)",
+      "Lemon Rice (Large)",
+      "Lemon Rice (Regular)",
+      "Lemon Rice (Special)",
+      "Masala Dosa",
+      "Masala Dosa (Combo)",
+      "Masala Dosa (Large)",
+      "Masala Dosa (Regular)",
+      "Masala Dosa (Special)",
+      "Medu Vada",
+      "Medu Vada (Combo)",
+      "Medu Vada (Large)",
+      "Medu Vada (Regular)",
+      "Medu Vada (Special)",
+      "Millet Khichdi",
+      "Millet Khichdi (Combo)",
+      "Millet Khichdi (Large)",
+      "Millet Khichdi (Regular)",
+      "Millet Khichdi (Special)",
+      "Mutton Biryani",
+      "Mutton Biryani (Combo)",
+      "Mutton Biryani (Large)",
+      "Mutton Biryani (Regular)",
+      "Mutton Biryani (Special)",
+      "Mysore Masala Dosa",
+      "Mysore Masala Dosa (Combo)",
+      "Mysore Masala Dosa (Large)",
+      "Mysore Masala Dosa (Regular)",
+      "Mysore Masala Dosa (Special)",
+      "Paneer Biryani",
+      "Paneer Biryani (Combo)",
+      "Paneer Biryani (Large)",
+      "Paneer Biryani (Regular)",
+      "Paneer Biryani (Special)",
+      "Paneer Tikka Salad",
+      "Paneer Tikka Salad (Combo)",
+      "Paneer Tikka Salad (Large)",
+      "Paneer Tikka Salad (Regular)",
+      "Paneer Tikka Salad (Special)",
+      "Prawn Curry",
+      "Prawn Curry (Combo)",
+      "Prawn Curry (Large)",
+      "Prawn Curry (Regular)",
+      "Prawn Curry (Special)",
+      "Quinoa Salad",
+      "Quinoa Salad (Combo)",
+      "Quinoa Salad (Large)",
+      "Quinoa Salad (Regular)",
+      "Quinoa Salad (Special)",
+      "Rava Upma",
+      "Rava Upma (Combo)",
+      "Rava Upma (Large)",
+      "Rava Upma (Regular)",
+      "Rava Upma (Special)",
+      "Sprouts Chaat",
+      "Sprouts Chaat (Combo)",
+      "Sprouts Chaat (Large)",
+      "Sprouts Chaat (Regular)",
+      "Sprouts Chaat (Special)",
+      "Veg Dum Biryani",
+      "Veg Dum Biryani (Combo)",
+      "Veg Dum Biryani (Large)",
+      "Veg Dum Biryani (Regular)",
+      "Veg Dum Biryani (Special)",
+      "Veg Thali (Coastal)",
+      "Veg Thali (Coastal) (Combo)",
+      "Veg Thali (Coastal) (Large)",
+      "Veg Thali (Coastal) (Regular)",
+      "Veg Thali (Coastal) (Special)"
+    ],
+    "Mumbai": [
+      "Bhel Puri",
+      "Bhel Puri (Combo)",
+      "Bhel Puri (Large)",
+      "Bhel Puri (Special)",
+      "Chettinad Chicken",
+      "Chettinad Chicken (Combo)",
+      "Chettinad Chicken (Large)",
+      "Chettinad Chicken (Special)",
+      "Chicken Kathi Roll",
+      "Chicken Kathi Roll (Combo)",
+      "Chicken Kathi Roll (Large)",
+      "Chicken Kathi Roll (Regular)",
+      "Chilli Paneer",
+      "Chilli Paneer (Regular)",
+      "Chilli Paneer (Special)",
+      "Crab Masala",
+      "Crab Masala (Combo)",
+      "Crab Masala (Large)",
+      "Crab Masala (Regular)",
+      "Crab Masala (Special)",
+      "Dabeli",
+      "Dabeli (Combo)",
+      "Dabeli (Large)",
+      "Dabeli (Regular)",
+      "Egg Biryani",
+      "Egg Biryani (Combo)",
+      "Egg Biryani (Large)",
+      "Egg Biryani (Regular)",
+      "Egg Biryani (Special)",
+      "Egg Fried Rice",
+      "Egg Fried Rice (Combo)",
+      "Egg Fried Rice (Large)",
+      "Fish Fry",
+      "Fish Fry (Combo)",
+      "Fish Fry (Large)",
+      "Fish Fry (Regular)",
+      "Fish Fry (Special)",
+      "Grilled Chicken Bowl",
+      "Grilled Chicken Bowl (Combo)",
+      "Grilled Chicken Bowl (Large)",
+      "Grilled Chicken Bowl (Regular)",
+      "Grilled Chicken Bowl (Special)",
+      "Hyderabadi Chicken Biryani",
+      "Hyderabadi Chicken Biryani (Combo)",
+      "Hyderabadi Chicken Biryani (Large)",
+      "Hyderabadi Chicken Biryani (Regular)",
+      "Hyderabadi Chicken Biryani (Special)",
+      "Idli Sambar",
+      "Idli Sambar (Combo)",
+      "Idli Sambar (Large)",
+      "Idli Sambar (Regular)",
+      "Idli Sambar (Special)",
+      "Kung Pao Chicken (Combo)",
+      "Kung Pao Chicken (Large)",
+      "Kung Pao Chicken (Regular)",
+      "Lemon Rice",
+      "Lemon Rice (Combo)",
+      "Lemon Rice (Large)",
+      "Lemon Rice (Regular)",
+      "Lemon Rice (Special)",
+      "Masala Dosa",
+      "Masala Dosa (Combo)",
+      "Masala Dosa (Large)",
+      "Masala Dosa (Regular)",
+      "Masala Dosa (Special)",
+      "Medu Vada",
+      "Medu Vada (Combo)",
+      "Medu Vada (Large)",
+      "Medu Vada (Regular)",
+      "Medu Vada (Special)",
+      "Millet Khichdi",
+      "Millet Khichdi (Combo)",
+      "Millet Khichdi (Large)",
+      "Millet Khichdi (Regular)",
+      "Millet Khichdi (Special)",
+      "Mutton Biryani",
+      "Mutton Biryani (Combo)",
+      "Mutton Biryani (Large)",
+      "Mutton Biryani (Regular)",
+      "Mutton Biryani (Special)",
+      "Mysore Masala Dosa",
+      "Mysore Masala Dosa (Combo)",
+      "Mysore Masala Dosa (Large)",
+      "Mysore Masala Dosa (Regular)",
+      "Mysore Masala Dosa (Special)",
+      "Paneer Biryani",
+      "Paneer Biryani (Combo)",
+      "Paneer Biryani (Large)",
+      "Paneer Biryani (Regular)",
+      "Paneer Biryani (Special)",
+      "Paneer Tikka Salad",
+      "Paneer Tikka Salad (Combo)",
+      "Paneer Tikka Salad (Large)",
+      "Paneer Tikka Salad (Regular)",
+      "Paneer Tikka Salad (Special)",
+      "Pani Puri",
+      "Pani Puri (Combo)",
+      "Pani Puri (Large)",
+      "Pani Puri (Regular)",
+      "Pani Puri (Special)",
+      "Pav Bhaji",
+      "Pav Bhaji (Combo)",
+      "Pav Bhaji (Large)",
+      "Pav Bhaji (Regular)",
+      "Pav Bhaji (Special)",
+      "Prawn Curry",
+      "Prawn Curry (Combo)",
+      "Prawn Curry (Large)",
+      "Prawn Curry (Regular)",
+      "Prawn Curry (Special)",
+      "Quinoa Salad",
+      "Quinoa Salad (Combo)",
+      "Quinoa Salad (Large)",
+      "Quinoa Salad (Regular)",
+      "Quinoa Salad (Special)",
+      "Rava Upma",
+      "Rava Upma (Combo)",
+      "Rava Upma (Large)",
+      "Rava Upma (Regular)",
+      "Rava Upma (Special)",
+      "Schezwan Fried Rice (Combo)",
+      "Schezwan Fried Rice (Large)",
+      "Schezwan Fried Rice (Regular)",
+      "Schezwan Fried Rice (Special)",
+      "Sprouts Chaat",
+      "Sprouts Chaat (Combo)",
+      "Sprouts Chaat (Large)",
+      "Sprouts Chaat (Regular)",
+      "Sprouts Chaat (Special)",
+      "Vada Pav",
+      "Vada Pav (Combo)",
+      "Vada Pav (Large)",
+      "Vada Pav (Regular)",
+      "Vada Pav (Special)",
+      "Veg Dum Biryani",
+      "Veg Dum Biryani (Combo)",
+      "Veg Dum Biryani (Large)",
+      "Veg Dum Biryani (Regular)",
+      "Veg Dum Biryani (Special)",
+      "Veg Hakka Noodles",
+      "Veg Hakka Noodles (Regular)",
+      "Veg Manchurian",
+      "Veg Manchurian (Combo)",
+      "Veg Manchurian (Large)",
+      "Veg Manchurian (Regular)",
+      "Veg Thali (Coastal)",
+      "Veg Thali (Coastal) (Combo)",
+      "Veg Thali (Coastal) (Large)",
+      "Veg Thali (Coastal) (Regular)",
+      "Veg Thali (Coastal) (Special)"
+    ],
+    "Pune": [
+      "Aloo Paratha",
+      "Aloo Paratha (Combo)",
+      "Aloo Paratha (Large)",
+      "Aloo Paratha (Regular)",
+      "Aloo Paratha (Special)",
+      "Bhel Puri",
+      "Bhel Puri (Combo)",
+      "Bhel Puri (Large)",
+      "Bhel Puri (Regular)",
+      "Bhel Puri (Special)",
+      "Butter Chicken",
+      "Butter Chicken (Combo)",
+      "Butter Chicken (Large)",
+      "Butter Chicken (Regular)",
+      "Butter Chicken (Special)",
+      "Chettinad Chicken",
+      "Chettinad Chicken (Large)",
+      "Chettinad Chicken (Regular)",
+      "Chettinad Chicken (Special)",
+      "Chicken Kathi Roll",
+      "Chicken Kathi Roll (Combo)",
+      "Chicken Kathi Roll (Large)",
+      "Chicken Kathi Roll (Regular)",
+      "Chicken Kathi Roll (Special)",
+      "Chilli Paneer",
+      "Chilli Paneer (Combo)",
+      "Chilli Paneer (Large)",
+      "Chilli Paneer (Regular)",
+      "Chilli Paneer (Special)",
+      "Chocolate Brownie",
+      "Chocolate Brownie (Combo)",
+      "Chocolate Brownie (Large)",
+      "Chocolate Brownie (Regular)",
+      "Chocolate Brownie (Special)",
+      "Chole Bhature",
+      "Chole Bhature (Combo)",
+      "Chole Bhature (Large)",
+      "Chole Bhature (Regular)",
+      "Chole Bhature (Special)",
+      "Dabeli",
+      "Dabeli (Combo)",
+      "Dabeli (Large)",
+      "Dabeli (Regular)",
+      "Dabeli (Special)",
+      "Dal Makhani",
+      "Dal Makhani (Combo)",
+      "Dal Makhani (Large)",
+      "Dal Makhani (Special)",
+      "Egg Fried Rice",
+      "Egg Fried Rice (Combo)",
+      "Egg Fried Rice (Large)",
+      "Egg Fried Rice (Regular)",
+      "Fruit Custard",
+      "Fruit Custard (Combo)",
+      "Fruit Custard (Large)",
+      "Fruit Custard (Regular)",
+      "Fruit Custard (Special)",
+      "Gulab Jamun",
+      "Gulab Jamun (Combo)",
+      "Gulab Jamun (Large)",
+      "Gulab Jamun (Regular)",
+      "Gulab Jamun (Special)",
+      "Idli Sambar",
+      "Idli Sambar (Large)",
+      "Idli Sambar (Regular)",
+      "Idli Sambar (Special)",
+      "Jeera Rice",
+      "Jeera Rice (Combo)",
+      "Jeera Rice (Large)",
+      "Jeera Rice (Special)",
+      "Kadai Paneer",
+      "Kadai Paneer (Combo)",
+      "Kadai Paneer (Regular)",
+      "Kadai Paneer (Special)",
+      "Kung Pao Chicken",
+      "Kung Pao Chicken (Combo)",
+      "Kung Pao Chicken (Large)",
+      "Kung Pao Chicken (Regular)",
+      "Kung Pao Chicken (Special)",
+      "Lemon Rice",
+      "Lemon Rice (Large)",
+      "Masala Dosa",
+      "Masala Dosa (Combo)",
+      "Masala Dosa (Large)",
+      "Masala Dosa (Regular)",
+      "Masala Dosa (Special)",
+      "Medu Vada (Combo)",
+      "Medu Vada (Large)",
+      "Medu Vada (Regular)",
+      "Medu Vada (Special)",
+      "Mysore Masala Dosa (Combo)",
+      "Mysore Masala Dosa (Special)",
+      "Paneer Butter Masala",
+      "Paneer Butter Masala (Combo)",
+      "Paneer Butter Masala (Large)",
+      "Paneer Butter Masala (Regular)",
+      "Pani Puri",
+      "Pani Puri (Combo)",
+      "Pani Puri (Large)",
+      "Pani Puri (Regular)",
+      "Pani Puri (Special)",
+      "Pav Bhaji",
+      "Pav Bhaji (Combo)",
+      "Pav Bhaji (Large)",
+      "Pav Bhaji (Regular)",
+      "Pav Bhaji (Special)",
+      "Peanut Chikki",
+      "Peanut Chikki (Combo)",
+      "Peanut Chikki (Large)",
+      "Peanut Chikki (Regular)",
+      "Peanut Chikki (Special)",
+      "Rasmalai",
+      "Rasmalai (Combo)",
+      "Rasmalai (Large)",
+      "Rasmalai (Regular)",
+      "Rasmalai (Special)",
+      "Rava Upma",
+      "Rava Upma (Combo)",
+      "Rava Upma (Large)",
+      "Rava Upma (Regular)",
+      "Rava Upma (Special)",
+      "Rogan Josh",
+      "Rogan Josh (Combo)",
+      "Rogan Josh (Large)",
+      "Rogan Josh (Regular)",
+      "Rogan Josh (Special)",
+      "Schezwan Fried Rice",
+      "Schezwan Fried Rice (Combo)",
+      "Schezwan Fried Rice (Large)",
+      "Schezwan Fried Rice (Regular)",
+      "Schezwan Fried Rice (Special)",
+      "Vada Pav",
+      "Vada Pav (Large)",
+      "Vada Pav (Regular)",
+      "Vada Pav (Special)",
+      "Veg Hakka Noodles",
+      "Veg Hakka Noodles (Combo)",
+      "Veg Hakka Noodles (Large)",
+      "Veg Hakka Noodles (Regular)",
+      "Veg Hakka Noodles (Special)",
+      "Veg Manchurian",
+      "Veg Manchurian (Combo)",
+      "Veg Manchurian (Regular)",
+      "Veg Manchurian (Special)"
+    ]
+  }
+}
