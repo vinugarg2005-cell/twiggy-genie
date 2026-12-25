@@ -134,6 +134,16 @@ async def discover(ctx, p, rules, *, restaurant=None):
         restaurants = [{"restaurant_id": restaurant}]
     else:
         restaurants = (await invoke(ctx, "search_restaurants", {**filters, "limit": 3}))["items"]
+        # A broad category may have been proposed as a dish. Search by cuisine
+        # only for recommendations, preserving every safety and price filter.
+        if not restaurants and p.intent == "recommend" and p.dish and not p.cuisine:
+            filters["cuisine"] = filters.pop("dish_name")
+            page = await invoke(ctx, "search_restaurants", {**filters, "limit": 3})
+            restaurants = [
+                r
+                for r in page["items"]
+                if r["cuisine"].casefold().removesuffix("s") == p.dish.casefold().removesuffix("s")
+            ]
     if p.intent == "restaurants":
         return restaurants
     dishes = []
@@ -216,6 +226,28 @@ async def edit(ctx, p, cart, rules, previous):
 async def execute(ctx, state, p):
     intent = p.intent
     rules = state["rules"]
+    text = state["text"].casefold()
+    ordinal = ("first", "second", "third", "fourth", "fifth")[(p.selection or 1) - 1]
+    # A request can combine choosing a displayed option with a preview.
+    # Only resolve a checkout proposal into an edit with an explicit selection.
+    if (
+        intent in {"checkout", "add"}
+        and p.selection
+        and state.get("choices")
+        and re.search(r"\b(preview|checkout|check out)\b", text)
+        and re.search(
+            rf"\b(add|order|buy|take|choose)\s+(the\s+)?({ordinal}|(option|choice)\s*#?{p.selection})\b",
+            text,
+        )
+    ):
+        intent = "order"
+    if (
+        intent == "clarify"
+        and re.search(r"\b(breakfast|lunch|dinner|food|snack|meal)\b", text)
+        and re.search(r"\b(veg|vegetarian|jain|eggetarian|nonveg|allergic|free)\b", text)
+        and (p.diet or p.exclude_allergens)
+    ):
+        intent = "recommend"
     # A planner proposal alone does not establish a request to change the cart.
     if intent in {"add", "order", "quantity", "remove", "replace", "checkout", "cancel"}:
         verbs = {
@@ -227,11 +259,15 @@ async def execute(ctx, state, p):
             "checkout": r"order|checkout|check out|preview|purchase|place|proceed|buy",
             "cancel": r"cancel|stop",
         }
-        text = state["text"].casefold()
         explicit = re.search(r"\b(" + verbs[intent] + r")\b", text)
         selection = p.selection and state.get("choices") and intent in {"add", "order", "replace"}
-        if not (explicit or selection) or re.search(r"\b(don't|do not|never|don't ever)\s+", text):
+        if re.search(r"\b(don't|do not|never|don't ever)\s+", text):
             return {"answer": "What would you like me to do with your cart or order?"}
+        if not (explicit or selection):
+            if intent in {"add", "order"} and p.dish and p.dish.casefold() in text:
+                intent = "recommend"
+            else:
+                return {"answer": "What would you like me to do with your cart or order?"}
     if intent == "clarify":
         return {"answer": "What kind of food or cuisine are you in the mood for?"}
     if intent in {"track", "cancel"}:
@@ -249,7 +285,7 @@ async def execute(ctx, state, p):
             "answer": f"{prefix}Order {order_id} is {order['status']}.",
         }
     if intent in {"restaurants", "recommend"}:
-        options = await discover(ctx, p, rules)
+        options = await discover(ctx, p.model_copy(update={"intent": intent}), rules)
         if intent == "restaurants":
             return {
                 "cards": options,
