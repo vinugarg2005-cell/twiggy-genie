@@ -1,0 +1,283 @@
+{
+  "checked_on": "2026-12-25",
+  "public_url": "https://twiggy-genie-25o6.onrender.com",
+  "deployed_application_commit": "d412a40987f9f03fce056c2f8e134253dfd45c3f",
+  "hosting": {
+    "render_service": "srv-dcn5dqkipgvc73bctmf0",
+    "render_plan": "free",
+    "neon_project": "steep-queen-07277524",
+    "neon_subscription": "free_v3",
+    "paid_services_enabled": false,
+    "local_database_preserved": true
+  },
+  "catalog": {
+    "postgres_version": "18.7 (70668ff2)",
+    "migration": "0005",
+    "restaurants": 120,
+    "dishes": 3000,
+    "official_ids_exact": true,
+    "orphan_dishes": 0
+  },
+  "mcp": {
+    "transport": "Streamable HTTP",
+    "exact_path": "/mcp",
+    "mandatory_tools_executed": 8,
+    "tools_discovered": 13,
+    "official_python_client": "passed when warm",
+    "inspector_discovery_and_view_cart": "passed",
+    "duplicate_placement_rejected": true,
+    "cross_user_order_access_rejected": true,
+    "invalid_and_missing_bearer_rejected": true
+  },
+  "browser": {
+    "initial_run": {
+      "passed": 2,
+      "failed": 2
+    },
+    "warmed_rerun": {
+      "passed": 4,
+      "failed": 0,
+      "reported_duration": "1.5 minutes"
+    },
+    "projects": [
+      "desktop Chromium",
+      "mobile Chromium"
+    ],
+    "contexts": "fresh isolated browser contexts",
+    "real_openai": true
+  },
+  "backend_tests": {
+    "passed": 175,
+    "skipped": 2,
+    "seconds": 24.19
+  },
+  "engineering": {
+    "lint": "passed",
+    "python_format": "passed",
+    "frontend_format": "passed",
+    "frontend_build": "passed",
+    "dependency_lock": "passed",
+    "neon_alembic_drift": "passed"
+  },
+  "authenticated_sse_events": [
+    {
+      "event": "run.started",
+      "seconds": 0.327
+    },
+    {
+      "event": "tool.started",
+      "seconds": 2.631
+    },
+    {
+      "event": "tool.completed",
+      "seconds": 2.79
+    },
+    {
+      "event": "tool.started",
+      "seconds": 2.79
+    },
+    {
+      "event": "tool.completed",
+      "seconds": 2.99
+    },
+    {
+      "event": "tool.started",
+      "seconds": 2.99
+    },
+    {
+      "event": "tool.completed",
+      "seconds": 3.191
+    },
+    {
+      "event": "cart.updated",
+      "seconds": 3.191
+    },
+    {
+      "event": "assistant.delta",
+      "seconds": 3.292
+    },
+    {
+      "event": "assistant.message",
+      "seconds": 3.292
+    },
+    {
+      "event": "run.completed",
+      "seconds": 3.292
+    }
+  ],
+  "cold_start": {
+    "render_idle_shutdown_at": "2026-12-25T12:54:11.31250296Z",
+    "render_wake_startup_complete_at": "2026-12-25T12:58:06.14556106Z",
+    "idle_started_at": "2026-12-25T12:39:48.172433+00:00",
+    "idle_seconds": 1020,
+    "cold_mcp": {
+      "ok": false,
+      "error_type": "ExceptionGroup",
+      "seconds": 0.358
+    },
+    "browser_wake_status": 502,
+    "first_health_after_cold_probe_seconds": 79.324,
+    "ready_after_wake_seconds": 0.38,
+    "health_attempts": [
+      {
+        "status": 502,
+        "content_type": "text/html; charset=utf-8"
+      },
+      {
+        "status": 502,
+        "content_type": "text/html; charset=utf-8"
+      },
+      {
+        "status": 502,
+        "content_type": "text/html; charset=utf-8"
+      },
+      {
+        "status": 200,
+        "content_type": "application/json"
+      }
+    ],
+    "order_delivered_after_idle": true,
+    "history_survived_idle": true,
+    "warmed_mcp_passed": true
+  },
+  "neon_idle_observed": [
+    {
+      "id": "ep-divine-truth-brjli306",
+      "current_state": "idle",
+      "last_active": "2026-12-25T12:36:51Z",
+      "started_at": null
+    }
+  ],
+  "strict_restart_persistence": {
+    "base_url": "https://twiggy-genie-25o6.onrender.com",
+    "old_instances": [
+      "srv-dcn5dqkipgvc73bctmf0-k9n9p"
+    ],
+    "replacement_instances": [
+      "srv-dcn5dqkipgvc73bctmf0-hrx6s"
+    ],
+    "rollout_wait_seconds": 62.75,
+    "history_cart_pending_approval_preserved": true,
+    "checkpoint_resumed_after_replacement": true,
+    "orders_before_approval": 0,
+    "orders_after_approval": 1,
+    "add_sse_events": [
+      {
+        "event": "run.started",
+        "seconds": 0.27
+      },
+      {
+        "event": "tool.started",
+        "seconds": 3.502
+      },
+      {
+        "event": "tool.completed",
+        "seconds": 3.671
+      },
+      {
+        "event": "tool.started",
+        "seconds": 3.671
+      },
+      {
+        "event": "tool.completed",
+        "seconds": 3.875
+      },
+      {
+        "event": "tool.started",
+        "seconds": 3.875
+      },
+      {
+        "event": "tool.completed",
+        "seconds": 4.176
+      },
+      {
+        "event": "cart.updated",
+        "seconds": 4.176
+      },
+      {
+        "event": "assistant.delta",
+        "seconds": 4.277
+      },
+      {
+        "event": "assistant.message",
+        "seconds": 4.277
+      },
+      {
+        "event": "run.completed",
+        "seconds": 4.277
+      }
+    ],
+    "approval_sse_events": [
+      {
+        "event": "run.started",
+        "seconds": 0.264
+      },
+      {
+        "event": "tool.started",
+        "seconds": 1.172
+      },
+      {
+        "event": "tool.completed",
+        "seconds": 2.072
+      },
+      {
+        "event": "tool.started",
+        "seconds": 2.072
+      },
+      {
+        "event": "tool.completed",
+        "seconds": 2.373
+      },
+      {
+        "event": "tool.started",
+        "seconds": 2.374
+      },
+      {
+        "event": "tool.completed",
+        "seconds": 2.479
+      },
+      {
+        "event": "cart.updated",
+        "seconds": 2.479
+      },
+      {
+        "event": "assistant.delta",
+        "seconds": 2.571
+      },
+      {
+        "event": "assistant.message",
+        "seconds": 2.571
+      },
+      {
+        "event": "order.updated",
+        "seconds": 2.571
+      },
+      {
+        "event": "run.completed",
+        "seconds": 2.571
+      }
+    ]
+  },
+  "memory": {
+    "sample_interval_seconds": 30,
+    "sampled_peak_mib": 189.6,
+    "limit_bytes": 536870900,
+    "note": "Render memory usage; per-instance sampled maximum, not process high-water mark"
+  },
+  "provider_usage_for_strict_persistence_scenario_only": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini",
+    "input_tokens": 2902,
+    "output_tokens": 284,
+    "estimated_cost_usd": "0.00345450",
+    "tool_calls": 10,
+    "scope": "Four turns; excludes other browser and verification usage."
+  },
+  "limitations": [
+    "Cold MCP initialization failed with a transport ExceptionGroup before the app woke; a warm connection passed.",
+    "No automatic retry of uncertain order placement.",
+    "Free resources have no configured expiration; quotas and sleeping prevent an uninterrupted uptime guarantee through 2027-01-31.",
+    "Memory is sampled under test traffic, not a load test or instantaneous peak.",
+    "No human incognito review is claimed."
+  ]
+}

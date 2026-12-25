@@ -1,6 +1,8 @@
 # Twiggy Genie
 
-Phase 6B uses the approved Render Free application and Neon Free PostgreSQL configuration in [DEPLOYMENT.md](DEPLOYMENT.md). Account connections are pending, so there is no verified public URL yet. The blueprint creates no paid resources. Startup initializes the database before serving React and FastAPI. Production evaluation-token requests use the same `/api/eval/token` JSON contract described below on the eventual HTTPS origin. Free-tier sleep and quotas limit availability. OpenAI usage remains separately billable. Signup and fresh evaluation tokens are available without shared demo credentials.
+Live application: **[twiggy-genie-25o6.onrender.com](https://twiggy-genie-25o6.onrender.com)**. React, FastAPI and MCP share this HTTPS origin on Render Free, backed by the owner's Neon Free project. No paid hosting was enabled. See [deployment results and limitations](DEPLOYMENT.md). The service sleeps when idle, so the first visit can take over a minute and an MCP client may time out before it wakes. Open the website and wait for the sign-in screen before connecting an evaluator. OpenAI API usage remains separately billable.
+
+Create an account in the app; there are no shared demo credentials. For automated evaluation, POST the documented JSON body to **`https://twiggy-genie-25o6.onrender.com/api/eval/token`**, then use the returned bearer token with **`https://twiggy-genie-25o6.onrender.com/mcp`** (Streamable HTTP, no trailing slash). No additional evaluator secret is required. The service and production database have no configured expiry, but free-tier sleeping and quotas prevent an uninterrupted-availability guarantee through January 31, 2027.
 
 The AccioJob India AI Open 2026 backend includes accounts, evaluation tokens, catalog search, a single-restaurant cart and simulated checkout, tracking and cancellation. The [Phase 4 chat API](#conversational-agent) uses LangGraph, OpenAI and the authenticated [remote MCP server](#remote-mcp-server). Orders are simulated. The React frontend is included in Phase 5. Payments and courier integrations remain outside the simulator.
 
@@ -304,7 +306,7 @@ npm run build --prefix frontend
 SERVE_FRONTEND=true uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-The optional static mount follows all API, health and MCP routes. Startup fails if the build is missing. Use an HTTPS reverse proxy for public hosting, preserve Authorization headers, disable response buffering for chat SSE and allow at least 120 seconds for streaming requests. Keep the backend and MCP URL aligned. No CORS change is required for this same-origin setup. Public deployment has not been performed.
+The optional static mount follows all API, health and MCP routes. Startup fails if the build is missing. Use an HTTPS reverse proxy for public hosting, preserve Authorization headers, disable response buffering for chat SSE and allow at least 120 seconds for streaming requests. Keep the backend and MCP URL aligned. No CORS change is required for this same-origin setup. The public Render deployment uses this configuration.
 
 Tokens live only in browser memory. Reloading requires login again. Logout clears customer state and aborts a pending stream, while any operation already received by the backend may still finish. A 401 also clears the session. The UI never retries writes automatically. After a lost stream it refreshes commerce state and shows an uncertainty notice. Chat restrictions persist on the server. Budget edits rejected through cart controls can be requested through Genie to obtain a bound approval.
 
