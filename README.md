@@ -268,11 +268,19 @@ PY
 
 Display the complete pending summary to the customer. A button must submit its exact approval ID. An authenticated standalone “yes” or “no” also works for the current pending action. A different message retires the previous request. A budget override approves only the stated amount and revision. Placement, a second confirmation above ₹2,000 and permanent cancellation each need their own decision. A rejected preview leaves the cart available for edits. New conversations share the user's active cart. To intentionally change restrictions, use the authenticated cart preference API and start a fresh conversation. Chat only tightens constraints.
 
+An explicit maximum applies to the entire cart: two ₹184 dishes exceed a retained ₹300 limit. Genie reports the proposed total and the binding maximum instead of a generic availability error. Repeating a quantity request does not override the limit. Generic milder replacements search eligible dishes in the cart's restaurant below the original spice level; descriptive phrases are not literal menu names. Requests for dishes return dish cards, while requests for restaurants return venue cards.
+
 ### Streaming
 
 Set `Accept: text/event-stream` on either POST that executes a turn. Use authenticated fetch streaming with a JSON request body. Each event has an incrementing SSE `id`, a named `event` and JSON `data`. Process `run.started`, `tool.started`, `tool.completed`, `cart.updated`, `assistant.delta`, `assistant.message`, `approval.required`, `order.updated`, `run.error` and `run.completed`. Trace events are live. Text deltas are validated lines emitted after the facts are known. The final event carries the complete reply. A transport or request conflict may end with only an error. Render all names and messages as plain text. Streaming does not support replay by Last-Event-ID.
 
 ### Agent verification
+
+The deployed conversation regressions can be exercised with real OpenAI and two fresh evaluation users. This command changes only their test carts and creates no orders. Warm the Free service before running it.
+
+```sh
+python -m scripts.verify_conversation_fixes --base-url https://twiggy-genie-25o6.onrender.com
+```
 
 ```sh
 python -m pytest -q tests/mcp/agent

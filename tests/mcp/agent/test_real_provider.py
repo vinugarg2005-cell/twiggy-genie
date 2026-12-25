@@ -69,3 +69,18 @@ async def test_openai_stops_for_approval(live, chat):
     assert "preview_order" in tools and "place_order" not in tools
     rejected = await c.send("no")
     assert rejected["status"] == "COMPLETED" and not rejected["tools"]
+
+
+@pytest.mark.anyio
+@pytest.mark.skipif(os.getenv("RUN_OPENAI_SMOKE") != "1", reason="requires explicit OpenAI usage")
+async def test_openai_delhi_conversation_regression(live, planner):
+    from scripts.verify_conversation_fixes import verify
+
+    provider = OpenAIPlanner(live.config)
+    async with provider.client() as client:
+        model = await client.models.retrieve(live.config.llm_model)
+    assert model.id == live.config.llm_model
+    live.app.state.planner = provider
+    report = await verify(live.url)
+    print("Delhi real-provider regression", report)
+    assert report["passed"]

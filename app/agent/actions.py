@@ -234,6 +234,32 @@ async def edit(ctx, p, cart, rules, previous):
 
 def normalize_search(p, text):
     """Resolve ambiguous planner output to read-only discovery or a question."""
+    target = re.search(
+        r"\b(dishes?|meals?|food|menu|restaurants?|places?|cafes?|venues?|outlets?|shops?)\b",
+        text,
+    )
+    if (
+        p.intent == "restaurants"
+        and target
+        and target[0] in {"dish", "dishes", "meal", "meals", "food", "menu"}
+    ):
+        # Return menu choices when food is the request's target. A venue-first
+        # request such as "restaurants serving vegetarian dishes" stays intact.
+        p = p.model_copy(update={"intent": "recommend"})
+    if p.intent == "replace" and p.less_spicy:
+        descriptive = (
+            r"(?:(?:a|an|some|something|anything|another|the)\s+)?"
+            r"(?:less\s+spicy|milder|not\s+as\s+spicy|mild)"
+            r"(?:\s+(?:dish|food|option|alternative|replacement))?"
+        )
+        generic = {
+            field: None
+            for field in ("dish", "cuisine")
+            if re.fullmatch(descriptive, (getattr(p, field) or "").strip().casefold())
+        }
+        # Keep named replacement dishes/cuisines and all safety constraints.
+        # The edit service derives a strict spice bound from the current dish.
+        p = p.model_copy(update=generic)
     if (
         p.intent == "restaurants"
         and p.dish

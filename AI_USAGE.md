@@ -1,5 +1,11 @@
 # AI usage
 
+## Post-deployment conversation corrections
+
+Codex investigated a supplied Delhi vegetarian conversation using narrowly scoped, read-only production run records and planner checkpoints. Quantity increases correctly failed with `MAX_BUDGET_EXCEEDED` because two ₹184 items exceeded an earlier ₹300 request maximum; the explanation hid that cause. A generic milder replacement was incorrectly searched as the literal dish name “something less spicy,” despite eligible alternatives in the official menu. Two dish-discovery requests were routed to restaurant results. Findings were reported before changes.
+
+The patch retains all safety constraints, validates numeric budget-error details before displaying them, normalizes generic comparative descriptions, and distinguishes food-targeted requests from venue requests. Planner guidance was also clarified. Thirteen deterministic regressions exercise real MCP/PostgreSQL with imperfect scripted planner outputs, named replacements, allergy exclusions, unchanged carts on rejection, and untrusted error details. The initial run reproduced six failures. After the fix, the full suite passed **191 tests in 52.63 seconds**, including all three opt-in real OpenAI tests. A reusable seven-turn real-provider verifier checks the reported flows using two isolated users and places no orders. Ruff, formatting, Alembic drift and unchanged official JSON hashes were verified. These targeted checks do not change the historical 40-intent evaluation score.
+
 ## Phase 6B deployment
 
 After the owner authenticated both CLIs and authorized free deployment, Codex linked the existing Neon project `steep-queen-07277524` using agent `codex` and the official Neon initialization instructions. Codex read the installed Neon PostgreSQL skill, tested migrations/checkpoints/catalog ingestion and schema drift on a temporary branch, initialized production, verified exact official IDs and removed the temporary branch. The existing project uses PostgreSQL 18; local PostgreSQL and `.env` were preserved. Private setup files remain ignored. Codex deployed one Render Free service at https://twiggy-genie-25o6.onrender.com with runtime secrets supplied without printing them or committing them. No paid infrastructure was enabled.

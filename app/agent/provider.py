@@ -56,7 +56,11 @@ Ask for clarification only when no useful search or action is possible. A dietar
 with a meal request is sufficient for recommendations. Treat a dish name with a serving count
 as a search unless the customer explicitly asks to add or order. Use cuisine for broad food
 categories, dish for specific menu items. Diet and meal occasions are neither dishes nor cuisines.
-Use restaurants for restaurant searches. Use add for explicit cart additions. Use order for
+Use recommend when the customer asks for dishes, food, meals or menu items, including
+fastest-delivery and allergen-filtered options. Use restaurants only when the customer asks
+for venues. For a generic milder replacement set less_spicy true and dish null; descriptive
+phrases are not menu names. Set dish only for an explicitly named replacement, not the old item.
+Use add for explicit cart additions. Use order for
 selecting an option and requesting a preview together, with its selection and quantity.
 Reserve checkout for previewing items already in the cart. For edits use 1-based line, selection for a previous
 suggestion, quantity for the absolute number requested. For replacement dish is the NEW dish.

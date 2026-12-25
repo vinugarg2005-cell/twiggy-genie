@@ -6,6 +6,8 @@ The live deployment uses Render Free and Neon Free in Singapore. The existing Ne
 
 FastAPI serves commerce handlers with a SQLAlchemy 2 session per request. Chat execution uses asynchronous PostgreSQL and HTTP clients. PostgreSQL owns integrity constraints and transaction isolation (version 16 locally, 18 in the existing Neon project). Alembic owns application schema creation. ASGI startup validates configuration; the production wrapper runs release initialization before starting ASGI.
 
+The agent normalizes imperfect planner proposals before discovery: explicit food-targeted requests return menu choices, venue-targeted requests remain restaurant searches, and generic comparative replacement descriptions do not become literal dish or cuisine filters. Named replacements and all dietary, allergen, price, spice and ETA constraints remain binding. Hard-budget refusals include backend-calculated totals and limits; only finite bounded numeric error details are rendered. No LLM text or repeated quantity request can authorize a budget relaxation.
+
 ## Request flow
 
 1. [app/main.py](app/main.py) registers routes and removes raw input from validation errors to avoid reflecting passwords.

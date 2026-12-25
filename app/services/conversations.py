@@ -3,6 +3,7 @@
 import asyncio
 import hashlib
 import logging
+from decimal import Decimal, InvalidOperation
 from time import monotonic
 from uuid import uuid4
 
@@ -69,7 +70,20 @@ async def save_message(ctx, role, text, cards):
     return MessageView.model_validate(row)
 
 
-def explain(code):
+def explain(code, details=None):
+    if code == "MAX_BUDGET_EXCEEDED":
+        message = "This request exceeds your explicit maximum budget."
+        try:
+            total, maximum = (Decimal(str((details or {})[k])) for k in ("total", "max_budget"))
+            if all(v.is_finite() and 0 < v < Decimal("1e12") for v in (total, maximum)):
+                message = (
+                    f"The proposed cart total of ₹{total:.2f} exceeds "
+                    f"your explicit maximum budget of ₹{maximum:.2f}."
+                )
+        except (KeyError, TypeError, ValueError, InvalidOperation):
+            # Tool error text is untrusted. Only bounded, parsed numbers may be shown.
+            pass
+        return message + " Reduce the quantity or deliberately change your request budget."
     if code in VIOLATIONS or code == "REQUEST_CONFLICT":
         return "That choice conflicts with your restrictions or availability. Would you like another option?"
     if code in {
@@ -153,7 +167,7 @@ async def process(ctx, thread, token, text):
         if error in VIOLATIONS and error not in ctx.metrics.constraint_violations:
             ctx.metrics.constraint_violations.append(error)
         logger.warning("Chat run %s failed (%s, %s)", ctx.run_id, error, type(cause).__name__)
-        answer = explain(error)
+        answer = explain(error, cause.details if isinstance(cause, ToolError) else None)
         ctx.pending = None
         await ctx.db.execute(
             """UPDATE agent_approvals SET status='INVALID'

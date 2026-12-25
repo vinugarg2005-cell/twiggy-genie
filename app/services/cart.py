@@ -102,7 +102,10 @@ def quote(db, user, cart, items, preferences, speed, *, allow_invalid=False):
     if rules.max_budget is not None and total > rules.max_budget:
         if not allow_invalid:
             raise CommerceError(
-                "MAX_BUDGET_EXCEEDED", "Total exceeds the explicit maximum", total=str(total)
+                "MAX_BUDGET_EXCEEDED",
+                "Total exceeds the explicit maximum",
+                total=str(total),
+                max_budget=str(rules.max_budget),
             )
         warnings.append("MAX_BUDGET_EXCEEDED")
     valid = bool(lines) and not warnings
