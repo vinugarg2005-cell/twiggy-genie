@@ -1,6 +1,7 @@
 """Verify the built production image on loopback with a disposable database schema."""
 
 import asyncio
+import json
 import os
 import socket
 import subprocess
@@ -61,7 +62,27 @@ def main():
             sock.bind(("127.0.0.1", 0))
             port = sock.getsockname()[1]
         subprocess.run(
-            ["docker", "run", "-d", "--name", name, "-p", f"127.0.0.1:{port}:8000", *flags, image],
+            [
+                "docker",
+                "run",
+                "-d",
+                "--memory",
+                "512m",
+                "--memory-swap",
+                "512m",
+                "--cpus",
+                "0.5",
+                "--name",
+                name,
+                "-p",
+                f"127.0.0.1:{port}:8000",
+                *flags,
+                image,
+                "python",
+                "-m",
+                "scripts.production",
+                "start",
+            ],
             env=env,
             check=True,
             stdout=subprocess.DEVNULL,
@@ -69,7 +90,12 @@ def main():
         try:
             binding = subprocess.check_output(["docker", "port", name, "8000"], text=True).strip()
             base = "http://" + binding
+            start = time.monotonic()
             ready(base)
+            print(
+                f"Local constrained-container readiness wait {time.monotonic() - start:.2f}s",
+                flush=True,
+            )
             asyncio.run(verify(base))
             with httpx2.Client(base_url=base, timeout=100) as http:
                 token = (
@@ -102,22 +128,38 @@ def main():
                 subprocess.run(["docker", "restart", name], check=True, stdout=subprocess.DEVNULL)
                 ready(base)
                 assert len(http.get(path).raise_for_status().json()) == 2
-                reply = (
-                    http.post(
-                        path,
-                        json={"message": "Add the first option", "client_message_id": str(uuid4())},
-                    )
-                    .raise_for_status()
-                    .json()
-                )
+                events = []
+                with http.stream(
+                    "POST",
+                    path,
+                    headers={"Accept": "text/event-stream"},
+                    json={"message": "Add the first option", "client_message_id": str(uuid4())},
+                ) as response:
+                    response.raise_for_status()
+                    assert response.headers["content-type"].startswith("text/event-stream")
+                    event = None
+                    for line in response.iter_lines():
+                        if line.startswith("event: "):
+                            event = line[7:]
+                            events.append(event)
+                        elif line.startswith("data: ") and event == "run.completed":
+                            reply = json.loads(line[6:])
+                assert {"cart.updated", "assistant.message", "run.completed"} <= set(events)
                 assert reply["cart"]["items"] and not reply["error"]
                 print(
-                    "Conversation history and checkpoint choices recovered after container restart"
+                    "Conversation and checkpoint recovery passed with authenticated SSE cart updates"
                 )
             subprocess.run(
                 ["npm", "test", "--prefix", "frontend"],
                 check=True,
                 env={**os.environ, "PLAYWRIGHT_BASE_URL": base},
+            )
+            memory = subprocess.check_output(
+                ["docker", "exec", name, "cat", "/sys/fs/cgroup/memory.peak"], text=True
+            ).strip()
+            print(
+                f"Local container peak memory since restart {int(memory) / 1024 / 1024:.1f} MiB",
+                flush=True,
             )
         finally:
             subprocess.run(["docker", "stop", name], check=True, stdout=subprocess.DEVNULL)

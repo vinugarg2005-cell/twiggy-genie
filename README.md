@@ -1,6 +1,6 @@
 # Twiggy Genie
 
-Phase 6B production preparation is documented in [DEPLOYMENT.md](DEPLOYMENT.md). The single-service Docker image, Render blueprint, managed-database release command and shared model usage limits are prepared. Hosting approval and account access are pending, so there is no verified public URL yet. Production evaluation-token requests use the same `/api/eval/token` JSON contract described below on the eventual HTTPS origin. Use signup or a fresh evaluation token instead of shared demo credentials.
+Phase 6B uses the approved Render Free application and Neon Free PostgreSQL configuration in [DEPLOYMENT.md](DEPLOYMENT.md). Account connections are pending, so there is no verified public URL yet. The blueprint creates no paid resources. Startup initializes the database before serving React and FastAPI. Production evaluation-token requests use the same `/api/eval/token` JSON contract described below on the eventual HTTPS origin. Free-tier sleep and quotas limit availability. OpenAI usage remains separately billable. Signup and fresh evaluation tokens are available without shared demo credentials.
 
 The AccioJob India AI Open 2026 backend includes accounts, evaluation tokens, catalog search, a single-restaurant cart and simulated checkout, tracking and cancellation. The [Phase 4 chat API](#conversational-agent) uses LangGraph, OpenAI and the authenticated [remote MCP server](#remote-mcp-server). Orders are simulated. The React frontend is included in Phase 5. Payments and courier integrations remain outside the simulator.
 

@@ -2,6 +2,8 @@
 
 ## Phase 6B preparation
 
+The owner subsequently authorized only Render Free and Neon Free. Codex removed the paid resource declarations, moved release initialization into locked startup, required a direct TLS Neon connection and changed platform probes to avoid consuming Neon compute continuously. Render and Neon account connections were unavailable during this preparation. No hosted resource or paid plan was created. Public tests remain pending access. The container verifier now uses 512 MiB RAM and half a CPU and checks authenticated SSE and persistence after restarting the startup command.
+
 Codex rechecked all six failed cases across the complete official catalog, including dessert dish names in every cuisine. The saved catalog audit includes the complete name inventory and 325 dessert matches, with none in Mumbai or Hyderabad. No dataset values or historical scores were changed.
 
 Codex prepared the Docker image, Render blueprint, readiness check, release script, PostgreSQL-backed model admission limits and deployment verification scripts. The production container passed the eight-tool official MCP client exercise, real OpenAI checkpoint recovery after restart and four desktop/mobile browser checks. A restart verifier failure exposed a changing Docker host port, fixed by assigning a stable port. Hosting has not been purchased or deployed. Public verification remains pending approval and access. See DEPLOYMENT.md for actual checks and cost estimates.
