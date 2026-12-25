@@ -323,3 +323,22 @@ npm run format:check --prefix frontend
 Browser screenshots and reports are ignored by Git. Tests cover signup, login, preferences, recommendations, multi-turn edits, cart controls, rejection, confirmed ordering, cancellation, history recovery, distinct budget and high-value decisions and session clearing on a real backend 401. Existing backend tests remain available through `python -m pytest -q`.
 
 The principal frontend files are [App.tsx](frontend/src/App.tsx), [api.ts](frontend/src/api.ts), [style.css](frontend/src/style.css) and [live browser tests](frontend/tests/live.spec.ts). The API module handles bearer headers, typed responses and incremental SSE frames. React renders catalog text as text without HTML injection.
+
+## Phase 6A · Real LLM evaluation
+
+The [evaluation report](evaluations/REPORT.md) compares five runs of all 40 official intents. Completion rose from **22/40 (55%) to 34/40 (85%)**. The final run recorded zero observed violations, 3.375 MCP calls per task, 1,581 ms mean latency and 3,084 ms p95. OpenAI reported 38,284 input and 4,144 output tokens, estimated at USD 0.047361 for the run. Six catalog mismatches remain failures, including the unavailable high-value order and prompt-injection target. This is a local evaluation using the project's rubric.
+
+### Reproduce a run
+
+Complete the local setup above. Configure `OPENAI_API_KEY` privately in the ignored `.env`. Use `LLM_MODEL=gpt-5.4-mini` and the default delivery speed of 25 km/h for comparison. The separate `TEST_DATABASE_URL` must point to a database ending in `_test` with schema creation privileges. Each evaluation makes billable OpenAI requests.
+
+```sh
+source .venv/bin/activate
+python -m scripts.evaluate evaluations/my-run --workers 3
+```
+
+Choose a new output directory each time. The runner checks model access, creates a temporary schema, migrates it, imports the official JSON and initializes checkpoints. It starts a private FastAPI and MCP server, then issues fresh evaluation credentials and creates a conversation per case. No separately running application is required. The runner drops its schema on exit. It leaves the application database and the official files untouched.
+
+Each directory includes `results.json` with case evidence, `results.csv`, `summary.json` and `report.md`. Inspect [the final per-case results](evaluations/after/results.csv) and [execution evidence](evaluations/after/results.json). The runner simulates customer selections and explicit approvals through the chat API. Scores require verified state and tool activity. OpenAI plans and timing can vary.
+
+For regression checks without model spend, run `python -m pytest -q tests/test_evaluation.py tests/mcp/agent/test_reliability.py`. The full suite with billable real-provider smoke tests uses `RUN_OPENAI_SMOKE=1 python -m pytest -q`.

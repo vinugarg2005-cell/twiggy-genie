@@ -1,0 +1,15 @@
+{
+  "tasks": 40,
+  "successful": 34,
+  "success_pct": 85.0,
+  "violation_pct": 0,
+  "avg_tools": 3.375,
+  "avg_ms": 1581.1,
+  "p95_ms": 3084,
+  "input_tokens": 38284,
+  "output_tokens": 4144,
+  "total_usd": "0.04736100",
+  "avg_usd": "0.001184025",
+  "missing_usage": 0,
+  "isolated_sessions": 40
+}
